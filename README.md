@@ -26,7 +26,9 @@ This is a work in progress intended for testing and feedback. Known issues inclu
 
 [Release notes](https://github.com/oQualy/QualyExhaustBoost/releases/tag/v1.0-preview)
 
-Gameplay demonstration coming soon.
+
+https://github.com/user-attachments/assets/34470d61-a479-4a9e-952d-7026486b330d
+
 
 ## Feedback
 
