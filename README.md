@@ -22,7 +22,11 @@ This is a work in progress intended for testing and feedback. Known issues inclu
 
 ## Downloads and gameplay demonstration
 
-The preview package and gameplay demonstration have not yet been uploaded. Check this repository for updates.
+**[Download QualyExhaustBoost 1.0 Preview](https://github.com/oQualy/QualyExhaustBoost/releases/download/v1.0-preview/QualyExhaustBoost.zip)**
+
+[Release notes](https://github.com/oQualy/QualyExhaustBoost/releases/tag/v1.0-preview)
+
+Gameplay demonstration coming soon.
 
 ## Feedback
 
