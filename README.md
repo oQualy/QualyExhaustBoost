@@ -14,7 +14,7 @@ QualyExhaustBoost enhances the original vehicle exhaust sounds without replacing
 
 ## Compatibility
 
-Development and gameplay testing have been performed on GTA VI 1.0.2.1 with VISE 1.0.0 and Darner. Compatibility with other runners and custom vehicle packs is not yet fully verified.
+Development and gameplay testing have been performed on GTA VI  with VISE 1.0.0 and Darner. Compatibility with other runners and custom vehicle packs is not yet fully verified.
 
 ## Preview status
 
