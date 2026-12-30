@@ -1,0 +1,66 @@
+name: Publish validated portable installer
+on:
+  workflow_run:
+    workflows: ["Build portable Windows installer"]
+    types: [completed]
+    branches: [portable-installer]
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: write
+jobs:
+  publish:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.id == 52827228557 && github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RUN_ID: '52827228557'
+      APPROVED_SHA: bf4d97345411c1344288a975888cf75154eca830
+    steps:
+      - name: Download only the successful, approved Windows artifact
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh run view "$RUN_ID" --json conclusion,headSha | python3 -c 'import json,os,sys; d=json.load(sys.stdin); assert d["conclusion"]=="success" and d["headSha"]==os.environ["APPROVED_SHA"],d'
+          gh run download "$RUN_ID" -n QualyExhaustBoost_v1.0_Portable -D portable
+          python3 - <<'PY'
+          import hashlib, json, os, zipfile
+          with zipfile.ZipFile('portable/QualyExhaustBoost_v1.0_Portable.zip') as z:
+              assert z.testzip() is None
+              names=set(z.namelist())
+              assert {'Instalar.bat','Data/Runtime/python.exe','Data/Runtime/LICENSE.txt','Data/Prebuilt/manifest.json','Data/installer.py','Data/Core/LICENSE','Data/Core/pops/LICENSE'} <= names
+              m=json.loads(z.read('Data/Prebuilt/manifest.json'))
+              assert m['source_commit']==os.environ['APPROVED_SHA']
+              assert set(m['files'])=={'QualyDSP.asi','ShiftPopBang.asi'}
+              for name,expected in m['files'].items():
+                  assert hashlib.sha256(z.read('Data/Prebuilt/'+name)).hexdigest()==expected
+          PY
+          gh release upload v1.0 portable/QualyExhaustBoost_v1.0_Portable.zip
+      - name: Document portable download while preserving source archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import base64,json,os,subprocess
+          def gh(*args):
+              return subprocess.check_output(['gh',*args],text=True)
+          repo=os.environ['GH_REPO']
+          link='https://github.com/'+repo+'/releases/download/v1.0/QualyExhaustBoost_v1.0_Portable.zip'
+          notes=gh('release','view','v1.0','--json','body')
+          body=json.loads(notes)['body']
+          banner='## Portable Windows installer (recommended)\n\n[Download the standalone ZIP]('+link+'). Python and the compiled x64 ASI plugins are bundled; no separate Python or Visual Studio C++ Build Tools installation is required. VISE is still mandatory. The original source-build ZIP remains available. Local game data may still require manual extraction if its archive is compressed. The portable installer was tested on Windows with simulated game data; gameplay testing remains based on the original audio implementation.\n\n'
+          if link not in body:
+              open('notes.md','w',encoding='utf-8').write(banner+body)
+              gh('release','edit','v1.0','--notes-file','notes.md')
+          obj=json.loads(gh('api','repos/'+repo+'/contents/README.md?ref=main'))
+          readme=base64.b64decode(obj['content']).decode('utf-8')
+          if link not in readme:
+              text='## Portable installer (recommended)\n\n**[Download the standalone 1.0 ZIP]('+link+')** — includes Python and precompiled plugins. Windows x64 + VISE required; no separate Python or Visual Studio Build Tools installation. [Portable installer source](https://github.com/'+repo+'/tree/portable-installer). The original source-build installer remains available and requires the development tools listed below.\n\n'
+              head,sep,rest=readme.partition('\n\n')
+              updated=head+sep+text+rest if sep else text+readme
+              request={'message':'Document validated portable installer','sha':obj['sha'],'branch':'main','content':base64.b64encode(updated.encode()).decode()}
+              open('readme-update.json','w',encoding='utf-8').write(json.dumps(request))
+              gh('api','--method','PUT','repos/'+repo+'/contents/README.md','--input','readme-update.json')
+          PY
