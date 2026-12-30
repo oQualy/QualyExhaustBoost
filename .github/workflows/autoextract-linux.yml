@@ -1,0 +1,40 @@
+name: Package automatic audio extraction installer
+on:
+  push:
+    branches: [installer-auto-extract]
+    paths: ['.github/workflows/autoextract-linux.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test installation input logic
+        shell: bash
+        run: python distribution/test_audio_inputs.py
+      - name: Download exact existing release and pinned extractor
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh release download v1.0 -R oQualy/QualyExhaustBoost -p QualyExhaustBoost_v1.0.zip -D previous
+          gh release download v0.9.0 -R Two-Play/openRAGE -p openrage-v0.9.0-windows-x86_64.zip -D upstream
+          gh api repos/Two-Play/openRAGE/releases/tags/v0.9.0 > upstream/release.json
+          python -c "import hashlib,json,pathlib; p=pathlib.Path('upstream/openrage-v0.9.0-windows-x86_64.zip'); a=next(x for x in json.load(open('upstream/release.json'))['assets'] if x['name']==p.name); assert a['size']==p.stat().st_size; assert a.get('digest') in (None,'sha256:'+hashlib.sha256(p.read_bytes()).hexdigest())"
+      - name: Package exact gameplay binaries and portable extractor
+        shell: bash
+        run: |
+          set -euo pipefail
+          python distribution/pack_autoextract.py previous/QualyExhaustBoost_v1.0.zip upstream/openrage-v0.9.0-windows-x86_64.zip QualyExhaustBoost_v1.0.zip
+          python -m zipfile -e QualyExhaustBoost_v1.0.zip check
+          file check/Data/Extractor/openrage.exe check/Data/Runtime/python.exe
+          python -c "import sys;sys.path.insert(0,'check/Data');import installer,audio_inputs;assert len(audio_inputs.SPECS)==3"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: QualyExhaustBoost_1.0_verified_candidate
+          path: QualyExhaustBoost_v1.0.zip
+          if-no-files-found: error
