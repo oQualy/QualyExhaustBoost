@@ -1,4 +1,4 @@
-name: Publish validated portable installer
+name: Update validated 1.0 Windows installer
 on:
   workflow_run:
     workflows: ["Build portable Windows installer"]
@@ -19,15 +19,21 @@ jobs:
       RUN_ID: '52827228557'
       APPROVED_SHA: bf4d97345411c1344288a975888cf75154eca830
     steps:
-      - name: Download only the successful, approved Windows artifact
+      - name: Download and replace only after successful Windows validation
         shell: bash
         run: |
           set -euo pipefail
           gh run view "$RUN_ID" --json conclusion,headSha | python3 -c 'import json,os,sys; d=json.load(sys.stdin); assert d["conclusion"]=="success" and d["headSha"]==os.environ["APPROVED_SHA"],d'
-          gh run download "$RUN_ID" -n QualyExhaustBoost_v1.0_Portable -D portable
+          gh run download "$RUN_ID" -n QualyExhaustBoost_v1.0_Portable -D verified
           python3 - <<'PY'
-          import hashlib, json, os, zipfile
-          with zipfile.ZipFile('portable/QualyExhaustBoost_v1.0_Portable.zip') as z:
+          import hashlib,json,os,subprocess,zipfile
+          from pathlib import Path
+          repo=os.environ['GH_REPO']
+          source=Path('verified/QualyExhaustBoost_v1.0_Portable.zip')
+          final='QualyExhaustBoost_v1.0.zip'
+          stage='QualyExhaustBoost_v1.0.update-'+os.environ['RUN_ID']+'.zip'
+          backup='QualyExhaustBoost_v1.0.previous-'+os.environ['RUN_ID']+'.zip'
+          with zipfile.ZipFile(source) as z, zipfile.ZipFile(final,'w',compression=zipfile.ZIP_DEFLATED) as out:
               assert z.testzip() is None
               names=set(z.namelist())
               assert {'Instalar.bat','Data/Runtime/python.exe','Data/Runtime/LICENSE.txt','Data/Prebuilt/manifest.json','Data/installer.py','Data/Core/LICENSE','Data/Core/pops/LICENSE'} <= names
@@ -36,31 +42,83 @@ jobs:
               assert set(m['files'])=={'QualyDSP.asi','ShiftPopBang.asi'}
               for name,expected in m['files'].items():
                   assert hashlib.sha256(z.read('Data/Prebuilt/'+name)).hexdigest()==expected
+              for entry in z.infolist():
+                  data=z.read(entry)
+                  if entry.filename=='Data/LEIA-ME.txt':
+                      data=data.replace(b'QUALY EXHAUST BOOST 1.0 - PORTABLE INSTALLER',b'QUALY EXHAUST BOOST 1.0')
+                  out.writestr(entry,data)
+          with zipfile.ZipFile(source) as a,zipfile.ZipFile(final) as b:
+              assert b.testzip() is None and set(a.namelist())==set(b.namelist())
+              for name in a.namelist():
+                  if name!='Data/LEIA-ME.txt':assert a.read(name)==b.read(name),name
+          def gh(*args):return subprocess.check_output(['gh',*args],text=True)
+          def assets():
+              return {a['name']:a for a in json.loads(gh('api','repos/'+repo+'/releases/tags/v1.0'))['assets']}
+          def rename(asset,name):
+              return json.loads(gh('api','--method','PATCH','repos/'+repo+'/releases/assets/'+str(asset['id']),'-f','name='+name))
+          def delete(asset):
+              gh('api','--method','DELETE','repos/'+repo+'/releases/assets/'+str(asset['id']))
+          digest='sha256:'+hashlib.sha256(Path(final).read_bytes()).hexdigest()
+          size=Path(final).stat().st_size
+          def matches(asset):
+              return asset and asset['size']==size and asset.get('state')=='uploaded' and asset.get('digest') in (None,digest)
+          before=assets()
+          assert final in before,'Existing stable download missing'
+          if before[final].get('digest')!=digest:
+              assert stage not in before and backup not in before,'Interrupted replacement; inspect release'
+              Path(stage).write_bytes(Path(final).read_bytes())
+              gh('release','upload','v1.0',stage)
+              new=assets()[stage]
+              assert matches(new),'Uploaded candidate verification failed'
+              gh('release','download','v1.0','-p',stage,'-D','check-stage')
+              assert hashlib.sha256((Path('check-stage')/stage).read_bytes()).hexdigest()==digest.removeprefix('sha256:')
+              # Do not remove the working installer before a replacement is uploaded.
+              old=before[final]
+              renamed=False
+              try:
+                  rename(old,backup);renamed=True
+                  rename(new,final)
+                  current=assets()[final]
+                  assert current['id']==new['id'] and matches(current)
+                  gh('release','download','v1.0','-p',final,'-D','check-final')
+                  assert hashlib.sha256((Path('check-final')/final).read_bytes()).hexdigest()==digest.removeprefix('sha256:')
+              except BaseException:
+                  current=assets()
+                  if renamed:
+                      if final in current and current[final]['id']==new['id']:rename(new,stage)
+                      current=assets()
+                      if final not in current:rename(old,final)
+                  raise
+              delete(assets()[backup])
+          after=assets()
+          assert matches(after[final])
+          # Remove the redundant alternate download if a previous run published it.
+          if 'QualyExhaustBoost_v1.0_Portable.zip' in after:
+              delete(after['QualyExhaustBoost_v1.0_Portable.zip'])
+          print('Updated original 1.0 download:',size,digest)
           PY
-          gh release upload v1.0 portable/QualyExhaustBoost_v1.0_Portable.zip
-      - name: Document portable download while preserving source archive
+      - name: Update the existing release and public instructions
         shell: bash
         run: |
           set -euo pipefail
           python3 - <<'PY'
           import base64,json,os,subprocess
-          def gh(*args):
-              return subprocess.check_output(['gh',*args],text=True)
+          def gh(*args):return subprocess.check_output(['gh',*args],text=True)
           repo=os.environ['GH_REPO']
-          link='https://github.com/'+repo+'/releases/download/v1.0/QualyExhaustBoost_v1.0_Portable.zip'
-          notes=gh('release','view','v1.0','--json','body')
-          body=json.loads(notes)['body']
-          banner='## Portable Windows installer (recommended)\n\n[Download the standalone ZIP]('+link+'). Python and the compiled x64 ASI plugins are bundled; no separate Python or Visual Studio C++ Build Tools installation is required. VISE is still mandatory. The original source-build ZIP remains available. Local game data may still require manual extraction if its archive is compressed. The portable installer was tested on Windows with simulated game data; gameplay testing remains based on the original audio implementation.\n\n'
-          if link not in body:
-              open('notes.md','w',encoding='utf-8').write(banner+body)
-              gh('release','edit','v1.0','--notes-file','notes.md')
+          body=json.loads(gh('release','view','v1.0','--json','body'))['body']
+          body=body.replace('Windows, Python 3.9+, Visual Studio C++ Build Tools and a working VISE installation.', 'Windows x64 and a working VISE installation. Python and the precompiled plugins are included; no separate Python or Visual Studio C++ Build Tools installation is needed.')
+          body=body.replace('o instalador foi verificado offline','o instalador foi verificado no Windows com dados de teste')
+          body=body.replace('the bilingual installer was verified offline','the installer was verified on Windows with simulated game data')
+          body=body.replace('Requer Python 3.9+, Visual Studio C++ Build Tools e VISE.', 'Requer Windows x64 e VISE. Python e plugins compilados ja estao incluidos; nao e necessario instalar Python ou Visual Studio Build Tools.')
+          open('notes.md','w',encoding='utf-8').write(body)
+          gh('release','edit','v1.0','--notes-file','notes.md')
           obj=json.loads(gh('api','repos/'+repo+'/contents/README.md?ref=main'))
           readme=base64.b64decode(obj['content']).decode('utf-8')
-          if link not in readme:
-              text='## Portable installer (recommended)\n\n**[Download the standalone 1.0 ZIP]('+link+')** — includes Python and precompiled plugins. Windows x64 + VISE required; no separate Python or Visual Studio Build Tools installation. [Portable installer source](https://github.com/'+repo+'/tree/portable-installer). The original source-build installer remains available and requires the development tools listed below.\n\n'
-              head,sep,rest=readme.partition('\n\n')
-              updated=head+sep+text+rest if sep else text+readme
-              request={'message':'Document validated portable installer','sha':obj['sha'],'branch':'main','content':base64.b64encode(updated.encode()).decode()}
+          updated=readme.replace('Requires Windows, Python 3.9+, Visual Studio C++ Build Tools and a working VISE installation.', 'Requires Windows x64 and a working VISE installation. Python and the precompiled plugins are included; no separate Python or Visual Studio C++ Build Tools installation is needed.')
+          updated=updated.replace('The bilingual installer was checked offline;', 'The installer was checked on Windows with simulated game data;')
+          updated=updated.replace('Requer Python 3.9+, Visual Studio C++ Build Tools e VISE.', 'Requer Windows x64 e VISE. Python e os plugins compilados já estão incluídos; não é necessário instalar Python ou Visual Studio Build Tools.')
+          if updated!=readme:
+              request={'message':'Update 1.0 installation requirements','sha':obj['sha'],'branch':'main','content':base64.b64encode(updated.encode()).decode()}
               open('readme-update.json','w',encoding='utf-8').write(json.dumps(request))
               gh('api','--method','PUT','repos/'+repo+'/contents/README.md','--input','readme-update.json')
           PY
