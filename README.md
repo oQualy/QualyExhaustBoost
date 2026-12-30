@@ -49,6 +49,19 @@ O QualyExhaustBoost melhora o ronco original dos escapamentos esportivos, preser
 
 Baixe o ZIP na [release 1.0](https://github.com/oQualy/QualyExhaustBoost/releases/tag/v1.0), extraia, feche o jogo e o launcher e execute o instalador. O idioma é detectado automaticamente pelo Windows. O VISE é obrigatório. O ZIP da release já inclui Python para Windows x64 e os plugins compilados; não é necessário instalar Python ou Visual Studio C++ Build Tools separadamente. Linux com camada de compatibilidade pode funcionar, mas ainda não foi validado.
 
+## Source code and licenses / Código-fonte e licenças
+
+The source files and build scripts are publicly available for review:
+
+- [QualyDSP source (C++ and assembly)](Data/Core/dsp)
+- [ShiftPopBang source (C++)](Data/Core/pops/ShiftPopBang.cpp)
+- [Installer source (Python)](Data/installer.py), [UI](Data/ui.py) and [Windows launcher](Instalar.bat)
+- [Build script](Data/Core/build.bat) — run `build.bat metal` from `Data/Core` to build both plugins with Visual Studio C++ Build Tools.
+
+The root [LICENSE](LICENSE) reproduces the existing [GNU GPL v3 license in Data/Core](Data/Core/LICENSE). The [ShiftPopBang MIT license and original copyright notice](Data/Core/pops/LICENSE) remain intact and apply to the MIT-licensed component. Third-party components retain their respective licenses.
+
+Os links acima permitem consultar os códigos-fonte, o instalador e o script de compilação. As licenças originais GPL v3 e MIT foram preservadas.
+
 ## Feedback
 
 Report compatibility issues and vehicle-specific behavior through [GitHub Issues](https://github.com/oQualy/QualyExhaustBoost/issues).
