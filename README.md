@@ -1,6 +1,6 @@
 # QualyExhaustBoost
 
-**1.1 — Installer Fix | GTA VI exhaust audio and visual effects mod powered by VISE.**
+**1.1 — Installer Fix | GTA VI exhaust audio and visual effects mod created by Qualy. Requires VISE.**
 
 QualyExhaustBoost enhances the original vehicle exhaust sounds without replacing them with external recordings. It adds a more aggressive exhaust character to vehicles with sport exhaust upgrades while retaining their individual sound and native spatialization.
 
