@@ -1,0 +1,52 @@
+name: Build portable Windows installer
+on:
+  push:
+    branches: [portable-installer, main]
+    paths:
+      - '.github/workflows/portable.yml'
+      - 'distribution/**'
+      - 'Data/**'
+      - 'Instalar.bat'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+          architecture: 'x64'
+      - name: Compile approved native plugins
+        shell: cmd
+        run: cd Data\Core && call build.bat metal
+      - name: Obtain official embeddable Python runtime
+        shell: pwsh
+        run: |
+          $version=python -c "import sys; print('.'.join(map(str,sys.version_info[:3])))"
+          $url="https://www.python.org/ftp/python/$version/python-$version-embed-amd64.zip"
+          Invoke-WebRequest -Uri $url -OutFile python-embed.zip
+          Get-FileHash python-embed.zip -Algorithm SHA256
+          python distribution/pack_portable.py python-embed.zip
+      - name: Verify standalone installer with embedded Python
+        shell: pwsh
+        run: |
+          $runtime=(Resolve-Path 'portable-stage/Data/Runtime/python.exe').Path
+          $test=(Resolve-Path 'distribution/test_portable.py').Path
+          & $runtime $test
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          '0' | & $runtime (Resolve-Path 'portable-stage/Data/installer.py').Path
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Package tested standalone ZIP
+        shell: pwsh
+        run: |
+          Compress-Archive -Path portable-stage/* -DestinationPath QualyExhaustBoost_v1.0_Portable.zip -CompressionLevel Optimal
+          Get-FileHash QualyExhaustBoost_v1.0_Portable.zip -Algorithm SHA256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: QualyExhaustBoost_v1.0_Portable
+          path: QualyExhaustBoost_v1.0_Portable.zip
+          if-no-files-found: error
