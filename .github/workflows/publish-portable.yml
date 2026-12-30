@@ -122,3 +122,33 @@ jobs:
               open('readme-update.json','w',encoding='utf-8').write(json.dumps(request))
               gh('api','--method','PUT','repos/'+repo+'/contents/README.md','--input','readme-update.json')
           PY
+      - name: Synchronize validated installer sources to main
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json,os,subprocess
+          repo=os.environ['GH_REPO']
+          def api(route,method='GET',payload=None):
+              args=['gh','api','--method',method,'repos/'+repo+'/'+route]
+              if payload is None:return json.loads(subprocess.check_output(args,text=True))
+              return json.loads(subprocess.check_output(args+['--input','-'],input=json.dumps(payload),text=True))
+          base='805045ef7699ca72fdf41551127f079178ea068d'
+          approved=os.environ['APPROVED_SHA']
+          head=api('git/ref/heads/main')['object']['sha']
+          tree=api('git/commits/'+head)['tree']['sha']
+          def listing(ref):
+              tree_sha=api('git/commits/'+ref)['tree']['sha']
+              return {x['path']:x['sha'] for x in api('git/trees/'+tree_sha+'?recursive=1')['tree'] if x['type']=='blob'}
+          old=listing(base);current=listing(head);new=listing(approved)
+          paths=['Instalar.bat','Data/installer.py','Data/ui.py','Data/portable_plugins.py','distribution/pack_portable.py','distribution/test_portable.py']
+          entries=[]
+          for name in paths:
+              if current.get(name)==new[name]:continue
+              assert current.get(name)==old.get(name),'Concurrent source change: '+name
+              entries.append({'path':name,'mode':'100644','type':'blob','sha':new[name]})
+          if entries:
+              target=api('git/trees','POST',{'base_tree':tree,'tree':entries})['sha']
+              commit=api('git/commits','POST',{'message':'Synchronize validated 1.0 installer source','tree':target,'parents':[head]})['sha']
+              api('git/refs/heads/main','PATCH',{'sha':commit,'force':False})
+          PY
