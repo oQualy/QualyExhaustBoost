@@ -32,7 +32,7 @@ Press **Ctrl+B** to cycle **CUTE → SPORT → FULL POWER → OFF** without rest
 2. Extract the ZIP and close the game and launcher.
 3. Run the included installer and follow the instructions.
 
-Requires a working VISE installation. The release ZIP includes the Windows x64 Python runtime and precompiled plugins; no separate Python or Visual Studio C++ Build Tools installation is needed. Download the release ZIP, not the GitHub-generated source archive, for installation. Building from source may require Python and C++ Build Tools. The installer uses original local game audio data; no original game audio assets are bundled. An original file may need to be extracted locally if the archive cannot be read.
+Requires a working VISE installation. The release ZIP includes the Windows x64 Python runtime and precompiled plugins; no separate Python or Visual Studio C++ Build Tools installation is needed. Download the release ZIP, not the GitHub-generated source archive, for installation. Building from source may require Python and C++ Build Tools. The installer uses original local game audio data; no original game audio assets are bundled. The bundled OpenRage CLI extracts and verifies the supported audio configuration automatically when needed; no separate OpenRage installation is required.
 
 ## Compatibility
 
@@ -47,7 +47,7 @@ O QualyExhaustBoost melhora o ronco original dos escapamentos esportivos, preser
 
 **Ctrl+B:** CUTE → SPORT → FULL POWER → OFF, com notificação do VISE.
 
-Baixe o ZIP na [release 1.0](https://github.com/oQualy/QualyExhaustBoost/releases/tag/v1.0), extraia, feche o jogo e o launcher e execute o instalador. O idioma é detectado automaticamente pelo Windows. O VISE é obrigatório. O ZIP da release já inclui Python para Windows x64 e os plugins compilados; não é necessário instalar Python ou Visual Studio C++ Build Tools separadamente. Linux com camada de compatibilidade pode funcionar, mas ainda não foi validado.
+Baixe o ZIP na [release 1.0](https://github.com/oQualy/QualyExhaustBoost/releases/tag/v1.0), extraia, feche o jogo e o launcher e execute o instalador. O idioma é detectado automaticamente pelo Windows. O VISE é obrigatório. O ZIP da release já inclui Python para Windows x64 e os plugins compilados; não é necessário instalar Python ou Visual Studio C++ Build Tools separadamente. A extração dos arquivos locais de áudio é automática, sem precisar instalar OpenRage. Linux com camada de compatibilidade pode funcionar, mas ainda não foi validado.
 
 ## Source code and licenses / Código-fonte e licenças
 
@@ -71,3 +71,4 @@ The previous [1.0 Preview](https://github.com/oQualy/QualyExhaustBoost/releases/
 ## Disclaimer
 
 Unofficial fan project, not affiliated with Rockstar Games or Take-Two Interactive. Third-party components remain subject to their respective licenses.
+
