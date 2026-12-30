@@ -1,50 +1,15 @@
-QUALY EXHAUST BOOST 1.0 - Darner + VISE, GTA VI 1.0.2.1
+QUALY EXHAUST BOOST 1.0
 
 Execute Instalar.bat com o jogo e launcher fechados.
-O instalador detecta o idioma de exibicao do Windows: PT-BR ou ingles.
-Durante o jogo, pressione Ctrl+B para alternar entre CUTE, SPORT, FULL POWER e OFF sempre que desejar.
-A notificacao usa o export showNotification do ViceHook/VISE quando disponivel.
+Requer Windows x64 e VISE. Python e plugins pre-compilados incluidos; nao precisa instalar Python nem Visual Studio Build Tools.
+Ctrl+B: CUTE / SPORT / FULL POWER / OFF.
+Usa somente os dados locais do jogo. Se audio.rpf estiver comprimido, a extracao manual de arquivos originais pode ser necessaria.
 
-O instalador possui fonte e catalogo para instalacao limpa. Os arquivos HQ sao
-gerados localmente a partir da configuracao original do jogo, com verificacao
-SHA-256; nenhum DAT26 original ou modificado acompanha o ZIP. Necessita Python 3.9+
-e Visual Studio C++ Build Tools no Windows (a mesma compilacao local das versoes
-anteriores). Para uma instalacao sem catalogo, usa o audio.rpf local; se o DAT166
-nao estiver indexado em formato bruto, o instalador aceita o DAT166 original
-extraido desse mesmo build. Nao baixa audio do jogo, nao edita o RPF, nao troca
-launcher ou VISE. Em uma atualizacao da instalacao HQ/Clarity existente, reutiliza
-os catalogos, DAT166 neutro, ShiftPopBang e as configuracoes aprovadas.
+Run Instalar.bat with the game and launcher closed.
+Requires Windows x64 and VISE. Bundled Python and prebuilt plugins; no separate Python or Visual Studio installation.
+Ctrl+B cycles profiles. May require original files manually extracted from your local game if the archive is compressed.
+Tested gameplay target: GTA VI 1.0.2.1 / Darner + VISE.
+Source and third-party licenses are included.
 
-A correcao volta a aplicar ganho no resultado sintetizado da camada de escapamento,
-sem ativar o ganho privado adicional do decoder. A EQ Clarity permanece a mesma.
-A retencao HQ, o filtro de escape esportivo e os pops/flames permanecem intactos.
-O aviso de perfil nao interfere na rota de audio.
-
-Backups centralizados fora do diretorio do jogo em QualyExhaustBoost-Backups.
-Pastas antigas reconhecidas sao arquivadas, nunca apagadas. O menu de desinstalacao
-permite remover o mod ou retornar exatamente ao estado anterior a esta instalacao.
-Arquivos desconhecidos ou modificados externamente interrompem a operacao.
-
-VALIDACAO
-- Testes C++ locais: ganho por onda, dois donos alternados, nova geracao, headroom.
-- EQ, HQ, tabelas e componentes pop/flame comparados com a versao aprovada.
-- Teste de instalador com DAT166 real, arquivos HQ reais e compilador/scan simulados:
-  instalacao, atualizacao, rollback, remocao, conflito e falha intermediaria.
-- Build MSVC e audio do jogo ainda nao executados neste ambiente Linux.
-  A rota DSP original deste pacote foi aprovada pelo usuario em gameplay.
-  As alteracoes de idioma e geracao local HQ foram testadas offline; esta
-  embalagem revisada nao foi executada no Windows neste ambiente.
-
-ENGLISH
-Run Instalar.bat with GTA VI and the launcher closed.
-The installer automatically uses Brazilian Portuguese on a PT-BR Windows display
-language, and English on any other Windows display language.
-Press Ctrl+B in-game whenever you want to change the exhaust profile:
-CUTE / SPORT / FULL POWER / OFF. VISE displays the chosen profile.
-Requires GTA VI 1.0.2.1, Darner + VISE, Python 3.9+ and the Windows C++ Build Tools.
-The approved DSP, EQ, HQ output, pops and flames are unchanged. HQ configuration
-is generated from the local game files, with verified SHA-256 hashes. No original
-or modified game DAT26 files are distributed. If the local archive is compressed,
-manual extraction of its original files may be required.
-Backups are kept outside the game directory. Use the same installer to update,
-uninstall or restore the previous installation.
+Plugins: binarios da instalacao aprovada pelo autor, preservados byte a byte.
+Plugins: binaries from the author's gameplay-tested installation, preserved byte for byte.

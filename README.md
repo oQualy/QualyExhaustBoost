@@ -29,11 +29,11 @@ Press **Ctrl+B** to cycle **CUTE → SPORT → FULL POWER → OFF** without rest
 2. Extract the ZIP and close the game and launcher.
 3. Run the included installer and follow the instructions.
 
-Requires Windows, Python 3.9+, Visual Studio C++ Build Tools and a working VISE installation. The installer uses original local game audio data; no original game audio assets are bundled. An original file may need to be extracted locally if the archive cannot be read.
+Requires a working VISE installation. The release ZIP includes the Windows x64 Python runtime and precompiled plugins; no separate Python or Visual Studio C++ Build Tools installation is needed. Download the release ZIP, not the GitHub-generated source archive, for installation. Building from source may require Python and C++ Build Tools. The installer uses original local game audio data; no original game audio assets are bundled. An original file may need to be extracted locally if the archive cannot be read.
 
 ## Compatibility
 
-Gameplay tested with GTA VI 1.0.2.1, Darner and VISE. Other runners and custom vehicle packs have not been fully validated. The bilingual installer was checked offline; the gameplay code is unchanged from the tested build.
+Gameplay tested with GTA VI 1.0.2.1, Darner and VISE. Linux ports that can load Windows VISE and ASI plugins through a compatibility layer may work, but Linux, other runners and custom vehicle packs have not been fully validated. The bilingual installer was checked offline; the included plugins are the exact binaries tested in gameplay.
 
 ## Português (Brasil)
 
@@ -41,7 +41,7 @@ O QualyExhaustBoost melhora o ronco original dos escapamentos esportivos, preser
 
 **Ctrl+B:** CUTE → SPORT → FULL POWER → OFF, com notificação do VISE.
 
-Baixe o ZIP na [release 1.0](https://github.com/oQualy/QualyExhaustBoost/releases/tag/v1.0), extraia, feche o jogo e o launcher e execute o instalador. O idioma é detectado automaticamente pelo Windows. Requer Python 3.9+, Visual Studio C++ Build Tools e VISE.
+Baixe o ZIP na [release 1.0](https://github.com/oQualy/QualyExhaustBoost/releases/tag/v1.0), extraia, feche o jogo e o launcher e execute o instalador. O idioma é detectado automaticamente pelo Windows. O VISE é obrigatório. O ZIP da release já inclui Python para Windows x64 e os plugins compilados; não é necessário instalar Python ou Visual Studio C++ Build Tools separadamente. Linux com camada de compatibilidade pode funcionar, mas ainda não foi validado.
 
 ## Feedback
 

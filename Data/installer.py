@@ -6,6 +6,7 @@ import csv, hashlib, json, os, shutil, subprocess, sys, tempfile
 import Core.install as core
 from ui import LANG, tr, yes, profile_help
 import hq_patch
+from portable_plugins import load_plugins
 os.environ["QUALY_LANG"]=LANG
 
 HERE=Path(__file__).resolve().parent
@@ -213,9 +214,9 @@ def prepare(root,before,gain,m):
     if before[core.INI] is None:
         result[core.INI]=core.config((core.HERE/'pops/ShiftPopBang.ini').read_bytes(),'QualyFlames',{'Enabled':1,'MinScalePercent':150,'MaxScalePercent':300,'StandingFlames':1,'Light':0})
     if known_pop(before[core.PLUGIN]):
-        _,dsp=core.build_plugins(True,dsp_only=True)
+        _,dsp=load_plugins(HERE,core.build_plugins,dsp_only=True)
     else:
-        plugin,dsp=core.build_plugins(True)
+        plugin,dsp=load_plugins(HERE,core.build_plugins)
         if not known_pop(plugin):raise ValueError(tr('Build de pops nao reconhecido.'))
         result[core.PLUGIN]=plugin
     if not known_dsp(dsp) or MARK not in dsp or b'HQ_LIFETIME_V1' not in dsp or b'QUALY_CLARITY_EQ_V1' not in dsp:
@@ -274,7 +275,7 @@ def install(root,gain):
         load_blobs(b,state['original']);load_blobs(b,state['initial'])
         for k in FILES-CONFIGS:
             if sha(before[k])!=state['installed'][k]:raise ValueError(tr('Arquivo modificado externamente: ')+k)
-    print(tr('Preparando e compilando componentes...'))
+    print(tr('Preparando componentes...'))
     # Build, validate, and perform no live writes until all inputs are ready.
     after=prepare(root,before,gain,m)
     closed()
