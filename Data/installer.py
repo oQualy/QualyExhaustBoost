@@ -6,6 +6,7 @@ import csv, hashlib, json, os, shutil, subprocess, sys, tempfile
 import Core.install as core
 from ui import LANG, tr, yes, profile_help
 import hq_patch
+import audio_inputs
 from portable_plugins import load_plugins
 os.environ["QUALY_LANG"]=LANG
 
@@ -146,39 +147,11 @@ def preserve_profile(data,gain):
     if len(found)!=1:raise ValueError(tr('INI sem ProfileGainDb unico; preservado.'))
     i,x=found[0];lines[i]=x[1]+str(gain).encode()+x[3]
     return b''.join(lines)
-def locate_hq_original(root,before,k,digest,size,prefix):
-    import mmap
-    if sha(before[k])==digest:return before[k]
-    name=Path(k).name
-    for p in (root/name,root.parent/name,HERE/name,root.parent/k):
-        data=get(p)
-        if sha(data)==digest:return data
-    archive=core.archive_for(root)
-    if archive:
-        with archive.open('rb') as f,mmap.mmap(f.fileno(),0,access=mmap.ACCESS_READ) as mm:
-            pos=0
-            while True:
-                pos=mm.find(prefix,pos)
-                if pos<0:break
-                data=mm[pos:pos+size]
-                if sha(data)==digest:return data
-                pos+=len(prefix)
-    # Some releases store these entries in a compressed archive. Only accept
-    # the exact local original extracted from the user's own game.
-    print(tr('Extraia do audio.rpf original com OpenRage, se necessario:')+' '+name)
-    while True:
-        path=input(tr('Caminho do arquivo extraido (0 para voltar)')+' [0]: ').strip().strip('"') or '0'
-        if path=='0':raise ValueError(tr('Instalacao cancelada.'))
-        data=get(Path(path))
-        if sha(data)==digest:return data
-        print(tr('Arquivo invalido ou build incompativel. Tente novamente.'))
-def prepare_hq(root,before):
+def prepare_hq(root,before,inputs):
     if sha(before[HQ])==HQ_SHA and sha(before[NT])==NT_SHA:
         return {HQ:before[HQ],NT:before[NT]}
     print(tr('Preparando a configuracao HQ a partir dos arquivos locais do jogo...'))
-    rel=locate_hq_original(root,before,HQ,hq_patch.REL_SHA,17964,bytes.fromhex('1a0000008c3e0000ea885a0408000000'))
-    nt=locate_hq_original(root,before,NT,hq_patch.NAMES_SHA,5242,b'AMB_STREAM_ANIMAL_01\x00')
-    r,n=hq_patch.patch(rel,nt)
+    r,n=hq_patch.patch(inputs[Path(HQ).name],inputs[Path(NT).name])
     if sha(r)!=HQ_SHA or sha(n)!=NT_SHA:raise ValueError(tr('Pacote HQ corrompido.'))
     return {HQ:r,NT:n}
 def prepare(root,before,gain,m):
@@ -189,11 +162,18 @@ def prepare(root,before,gain,m):
     if (root/'plugins/QualyWaveGain.asi').is_file() or (root/'plugins/BetterExhaustFlames.asi').is_file():
         raise ValueError(tr('Outro plugin de boost/flames ativo; preservado.'))
     result=dict(before)
-    result.update(prepare_hq(root,before))
+    names=[]
+    if sha(before[HQ])!=HQ_SHA or sha(before[NT])!=NT_SHA:
+        names.extend((Path(HQ).name,Path(NT).name))
+    if before[core.REL] is None or core.read_gain(before[core.REL],m)!=0:
+        names.append(Path(core.REL).name)
+    inputs=audio_inputs.resolve(root,HERE,core.archive_for(root),
+        {Path(k).name:before[k] for k in (HQ,NT,core.REL)},names)
+    result.update(prepare_hq(root,before,inputs))
     if before[core.REL] is not None and core.read_gain(before[core.REL],m)==0:
         result[core.REL]=before[core.REL]
     else:
-        source=core.find_original(root,m)
+        source=inputs[Path(core.REL).name]
         result[core.REL]=core.wave_only(core.patch_rel(source,0,m),0,m)
     if core.read_gain(result[core.REL],m)!=0:raise ValueError(tr('DAT166 precisa estar neutro.'))
     # Reuse the local approved catalogs if present, otherwise scan the local RPF.
@@ -275,7 +255,7 @@ def install(root,gain):
         load_blobs(b,state['original']);load_blobs(b,state['initial'])
         for k in FILES-CONFIGS:
             if sha(before[k])!=state['installed'][k]:raise ValueError(tr('Arquivo modificado externamente: ')+k)
-    print(tr('Preparando componentes...'))
+    print(tr('Preparando componentes... (Pode levar alguns minutos. Aguarde.)'),flush=True)
     # Build, validate, and perform no live writes until all inputs are ready.
     after=prepare(root,before,gain,m)
     closed()
@@ -301,23 +281,30 @@ def uninstall(root,rollback=False):
     closed();commit(root,b,before,after,None)
     print(tr('Estado anterior restaurado.') if rollback else tr('Mod removido / arquivos anteriores restaurados.'))
     print(tr('Backups e configuracoes preservados em'),b)
+def check_audio(root):
+    inputs=audio_inputs.extract_archive(core.archive_for(root),HERE/'Extractor/openrage.exe',list(audio_inputs.SPECS))
+    r,n=hq_patch.patch(inputs[Path(HQ).name],inputs[Path(NT).name])
+    if sha(r)!=HQ_SHA or sha(n)!=NT_SHA:raise ValueError('HQ verification failed')
+    print('AUDIO CHECK OK / VERIFICACAO DE AUDIO OK')
 def main():
     root=core.detected_root()
     while True:
-        print('\n========================================\n        QUALY EXHAUST BOOST 1.0\n========================================')
+        print('\n========================================\n        QUALY EXHAUST BOOST 1.1\n========================================')
         if root:print('VISE:',root)
         print(profile_help())
         print('CUTE / SPORT / FULL POWER / OFF')
-        print(tr('1 - Instalar / Atualizar\n2 - Desinstalar\n3 - Alterar pasta VISE\n0 - Sair'))
+        print(tr('1 - Instalar / Atualizar\n2 - Desinstalar\n3 - Alterar pasta VISE\n4 - Verificar extracao de audio\n0 - Sair'))
         try:
             op=input(tr('Opcao [1]: ')).strip() or '1'
             if op=='0':return
-            if op not in ('1','2','3'):continue
+            if op not in ('1','2','3','4'):continue
             if op=='3' or root is None:
                 chosen=core.choose_root(root)
                 if not chosen:continue
                 root=chosen
                 if op=='3':continue
+            if op=='4':
+                closed();check_audio(root);continue
             if op=='1':
                 print(tr('1 - CUTE\n2 - SPORT (recomendado)\n3 - FULL POWER\n0 - Voltar'))
                 pr=input(tr('Perfil [2]: ')).strip() or '2'
@@ -332,5 +319,15 @@ def main():
                 closed();uninstall(root,sub=='2')
         except (OSError,ValueError,KeyError,subprocess.CalledProcessError) as e:print(tr('Nao concluido:'),e)
 if __name__=='__main__':
-    try:main()
+    try:
+        if len(sys.argv)>=2 and sys.argv[1]=='--check-audio':
+            root=Path(sys.argv[2]).resolve() if len(sys.argv)==3 else core.detected_root()
+            if root is None:root=core.choose_root(None)
+            if root is None:raise ValueError('VISE folder not found')
+            check_audio(root)
+        else:main()
     except (KeyboardInterrupt,EOFError):print(tr('\nEncerrado.'))
+    except (OSError,ValueError,subprocess.CalledProcessError) as e:
+        print(tr('Nao concluido:'),e)
+        sys.exit(1)
+
