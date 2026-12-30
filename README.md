@@ -4,6 +4,9 @@
 
 QualyExhaustBoost enhances the original vehicle exhaust sounds without replacing them with external recordings. It adds a more aggressive exhaust character to vehicles with sport exhaust upgrades while retaining their individual sound and native spatialization.
 
+> [!IMPORTANT]
+> **This mod only works on vehicles with aftermarket exhausts installed through the in-game customization shop. Stock exhausts remain completely unaffected. Upgrade your vehicle's exhaust before testing the mod.**
+
 ## Download and gameplay demonstration
 
 **[Download QualyExhaustBoost 1.0](https://github.com/oQualy/QualyExhaustBoost/releases/tag/v1.0)**
@@ -36,6 +39,9 @@ Requires a working VISE installation. The release ZIP includes the Windows x64 P
 Gameplay tested with GTA VI 1.0.2.1, Darner and VISE. Linux ports that can load Windows VISE and ASI plugins through a compatibility layer may work, but Linux, other runners and custom vehicle packs have not been fully validated. The bilingual installer was checked offline; the included plugins are the exact binaries tested in gameplay.
 
 ## Português (Brasil)
+
+> [!IMPORTANT]
+> **Este mod funciona exclusivamente em veículos com escapamentos modificados na oficina do jogo. Escapamentos originais não recebem o efeito. Instale um escapamento esportivo antes de testar o mod.**
 
 O QualyExhaustBoost melhora o ronco original dos escapamentos esportivos, preservando o caráter sonoro de cada veículo. A versão 1.0 inclui processamento independente por veículo, melhorias de continuidade na troca de veículos, pops, flames e perfis selecionáveis durante o jogo.
 
