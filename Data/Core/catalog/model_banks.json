@@ -1,0 +1,1445 @@
+{
+  "81c17fd1616d25f4": {
+    "name": "akane",
+    "banks": [
+      "aebd017c",
+      "cfe3015e"
+    ]
+  },
+  "2c2aed8cdc208c27": {
+    "name": "blista2",
+    "banks": [
+      "aebd017c",
+      "cfe3015e"
+    ]
+  },
+  "096412be222f408b": {
+    "name": "feroci",
+    "banks": [
+      "f0ddebfb"
+    ]
+  },
+  "8db3b5e206eaca67": {
+    "name": "emperor",
+    "banks": [
+      "97e79219",
+      "ad2c7334"
+    ]
+  },
+  "334a71c4c0f2e29e": {
+    "name": "primo",
+    "banks": [
+      "8d10cad6",
+      "ccf2c145"
+    ]
+  },
+  "fd47a5ec186f2e11": {
+    "name": "vstr",
+    "banks": [
+      "dad65672",
+      "faaa91e6"
+    ]
+  },
+  "fc18bb001eeeab2f": {
+    "name": "schafters",
+    "banks": [
+      "657a2920",
+      "94b0c853"
+    ]
+  },
+  "2334ad44ed971ff4": {
+    "name": "schutzen",
+    "banks": [
+      "37c4c74b"
+    ]
+  },
+  "1a57dbc37e9f7092": {
+    "name": "greta",
+    "banks": [
+      "aebd017c",
+      "cfe3015e"
+    ]
+  },
+  "006fb8715d528cae": {
+    "name": "buffalo6",
+    "banks": [
+      "057f8457",
+      "ad2eb115"
+    ]
+  },
+  "f2ae22b4ff884488": {
+    "name": "bogan",
+    "banks": [
+      "347a63c3",
+      "ff4b3531"
+    ]
+  },
+  "48ae8b3ad2bcf538": {
+    "name": "stallion",
+    "banks": [
+      "0caf7dc7",
+      "89e03cc6"
+    ]
+  },
+  "d955dff62d34d472": {
+    "name": "meritlx",
+    "banks": [
+      "347a63c3",
+      "ff4b3531"
+    ]
+  },
+  "7bc49229355a3150": {
+    "name": "mambagt",
+    "banks": [
+      "9b4d44c0",
+      "f84922ab"
+    ]
+  },
+  "b0be6e84d970fc62": {
+    "name": "parkland",
+    "banks": [
+      "a4b838e5",
+      "a4bb98cf"
+    ]
+  },
+  "a8f68ce7e46e0d83": {
+    "name": "impaler5",
+    "banks": [
+      "8d10cad6",
+      "ccf2c145"
+    ]
+  },
+  "08b52b6b0c6d8f2c": {
+    "name": "chavosxs",
+    "banks": [
+      "347a63c3",
+      "ff4b3531"
+    ]
+  },
+  "6ca96923a869ba29": {
+    "name": "arcturus",
+    "banks": [
+      "8d10cad6",
+      "ccf2c145"
+    ]
+  },
+  "3e06c57806fdecd2": {
+    "name": "asterope2",
+    "banks": [
+      "347a63c3",
+      "ff4b3531"
+    ]
+  },
+  "f859babfba9680c7": {
+    "name": "intruder",
+    "banks": [
+      "979f7eeb",
+      "a28895a9"
+    ]
+  },
+  "4f973e5e23201eb3": {
+    "name": "patriot3",
+    "banks": [
+      "3c1663ca"
+    ]
+  },
+  "da58f0e6efc40711": {
+    "name": "animus",
+    "banks": [
+      "657a2920",
+      "94b0c853"
+    ]
+  },
+  "973e6181f0d879dd": {
+    "name": "tailgater2",
+    "banks": [
+      "347a63c3",
+      "ff4b3531"
+    ]
+  },
+  "910b1f8191b0be04": {
+    "name": "jugular",
+    "banks": [
+      "2f71c261",
+      "8f0ce992"
+    ]
+  },
+  "d13c87879edbae35": {
+    "name": "cometretro",
+    "banks": [
+      "a9688a7a",
+      "da4cee02"
+    ]
+  },
+  "4d7d198c1208432d": {
+    "name": "wymankitcar",
+    "banks": [
+      "0caf7dc7",
+      "89e03cc6"
+    ]
+  },
+  "78bde0055076a5de": {
+    "name": "woodland",
+    "banks": [
+      "14234db8",
+      "4a321fd8"
+    ]
+  },
+  "3907b800d6180fb1": {
+    "name": "pmp700",
+    "banks": [
+      "057f8457",
+      "ad2eb115"
+    ]
+  },
+  "72439f02ba1a9ac3": {
+    "name": "transgressor",
+    "banks": [
+      "0caf7dc7",
+      "89e03cc6"
+    ]
+  },
+  "5c47104599aa0b25": {
+    "name": "dominatorclassic",
+    "banks": [
+      "9b4d44c0",
+      "f84922ab"
+    ]
+  },
+  "10b562dec1e138aa": {
+    "name": "dominatorbuggy",
+    "banks": [
+      "7fe54993",
+      "96662ef2"
+    ]
+  },
+  "72373068d9e0599e": {
+    "name": "stanier",
+    "banks": [
+      "8d10cad6",
+      "ccf2c145"
+    ]
+  },
+  "e72c86983fef4c16": {
+    "name": "lowline",
+    "banks": [
+      "347a63c3",
+      "ff4b3531"
+    ]
+  },
+  "bf0a70c52349c98f": {
+    "name": "stanierg2",
+    "banks": [
+      "8d10cad6",
+      "ccf2c145"
+    ]
+  },
+  "d9b8ece077b55d68": {
+    "name": "grouse",
+    "banks": [
+      "22adeea4",
+      "34aea7b7"
+    ]
+  },
+  "b30f87fe30ca5ac0": {
+    "name": "willard",
+    "banks": [
+      "347a63c3",
+      "ff4b3531"
+    ]
+  },
+  "4956e53afb9ae09a": {
+    "name": "sentinelclassic2",
+    "banks": [
+      "3b524b01",
+      "afe0236b"
+    ]
+  },
+  "e0e74980beb45423": {
+    "name": "devanity",
+    "banks": [
+      "0caf7dc7",
+      "89e03cc6"
+    ]
+  },
+  "e35f4c932b2e9c3f": {
+    "name": "windsor2",
+    "banks": [
+      "3a846f6e",
+      "c35ff308"
+    ]
+  },
+  "30034415462a23e1": {
+    "name": "vigero3",
+    "banks": [
+      "979f7eeb",
+      "a28895a9"
+    ]
+  },
+  "370be17e0b6b7ed5": {
+    "name": "sugoi",
+    "banks": [
+      "3b2efb8e",
+      "a3b7e3fe"
+    ]
+  },
+  "cad62db35e82d608": {
+    "name": "vectre",
+    "banks": [
+      "979f7eeb",
+      "a28895a9"
+    ]
+  },
+  "d8ad81c94214c243": {
+    "name": "fr36",
+    "banks": [
+      "eaff68c6",
+      "fefb9ec4"
+    ]
+  },
+  "ab82b7e169e2278e": {
+    "name": "penumbraff",
+    "banks": [
+      "3fdbb1d6",
+      "cd0c9963"
+    ]
+  },
+  "f213540d1a44a7f7": {
+    "name": "penumbra",
+    "banks": [
+      "eaff68c6",
+      "fefb9ec4"
+    ]
+  },
+  "23c17ee8ed35894a": {
+    "name": "drafter",
+    "banks": [
+      "20a94e6c"
+    ]
+  },
+  "4491dd0c59ff2889": {
+    "name": "sungrazer",
+    "banks": [
+      "9b4d44c0",
+      "f84922ab"
+    ]
+  },
+  "c9b18cf6b7ccf553": {
+    "name": "dominator7",
+    "banks": [
+      "3bceb42c",
+      "69a5988d"
+    ]
+  },
+  "ebfc100021ce01e2": {
+    "name": "lasso",
+    "banks": [
+      "7f279e68",
+      "e4026fc5"
+    ]
+  },
+  "460ae9e4bc7992d1": {
+    "name": "zion2",
+    "banks": [
+      "4b77ff76",
+      "e0935dc5"
+    ]
+  },
+  "321b763d05866bad": {
+    "name": "cypher",
+    "banks": [
+      "d17325ba",
+      "fec58583"
+    ]
+  },
+  "e10ec77986103679": {
+    "name": "cavalcade3",
+    "banks": [
+      "14234db8",
+      "4a321fd8"
+    ]
+  },
+  "fdf0d712cd97f52c": {
+    "name": "hellion",
+    "banks": [
+      "d3ab09c7"
+    ]
+  },
+  "4baa0f622bbab2ad": {
+    "name": "xls",
+    "banks": [
+      "6e316ed8"
+    ]
+  },
+  "109c27150483cb0f": {
+    "name": "dorado",
+    "banks": [
+      "14234db8",
+      "4a321fd8"
+    ]
+  },
+  "879e06ecbd2569e2": {
+    "name": "gresleyxt",
+    "banks": [
+      "43bfef66",
+      "879b752f"
+    ]
+  },
+  "dfedafe6af0544ca": {
+    "name": "jubilee",
+    "banks": [
+      "3a846f6e",
+      "c35ff308"
+    ]
+  },
+  "bfb1b6cf400d352a": {
+    "name": "mesa",
+    "banks": [
+      "2116939c",
+      "99b8f955"
+    ]
+  },
+  "1226efafee3cce80": {
+    "name": "granger",
+    "banks": [
+      "14234db8",
+      "4a321fd8"
+    ]
+  },
+  "eaa63c6e490a96d5": {
+    "name": "granger3600lx",
+    "banks": [
+      "14234db8",
+      "4a321fd8"
+    ]
+  },
+  "0969e976d376e60b": {
+    "name": "landstalker2",
+    "banks": [
+      "2116939c",
+      "99b8f955"
+    ]
+  },
+  "ac66da55bed1eb5f": {
+    "name": "baller2",
+    "banks": [
+      "2116939c",
+      "99b8f955"
+    ]
+  },
+  "40992ee4e6b8203d": {
+    "name": "baller8",
+    "banks": [
+      "2116939c",
+      "99b8f955"
+    ]
+  },
+  "f6a2671db763f034": {
+    "name": "allander",
+    "banks": [
+      "f0ddebfb"
+    ]
+  },
+  "a01897a6cc17886a": {
+    "name": "toros",
+    "banks": [
+      "2383a45d",
+      "8c49833a"
+    ]
+  },
+  "233129ad7f008ccf": {
+    "name": "astron",
+    "banks": [
+      "7aad37c0",
+      "ea39f060"
+    ]
+  },
+  "96ced66c211414ed": {
+    "name": "aleutian",
+    "banks": [
+      "2116939c",
+      "99b8f955"
+    ]
+  },
+  "218ed6596df2b209": {
+    "name": "marshall",
+    "banks": [
+      "0caf7dc7",
+      "89e03cc6"
+    ]
+  },
+  "a50f1e0137dd851f": {
+    "name": "montagnexl",
+    "banks": [
+      "14234db8",
+      "4a321fd8"
+    ]
+  },
+  "98df87f7f6f8963d": {
+    "name": "reblagts",
+    "banks": [
+      "3bceb42c",
+      "69a5988d"
+    ]
+  },
+  "2e0b7176d1978a5c": {
+    "name": "dubsta",
+    "banks": [
+      "19f5bc53",
+      "94abbf3b"
+    ]
+  },
+  "6034e585c058fd02": {
+    "name": "bison4",
+    "banks": [
+      "13463aa6",
+      "7a16274c"
+    ]
+  },
+  "9f29df31fb88898f": {
+    "name": "bison900",
+    "banks": [
+      "13463aa6",
+      "7a16274c"
+    ]
+  },
+  "81bdc927ee9c8d03": {
+    "name": "bison",
+    "banks": [
+      "43bfef66",
+      "879b752f"
+    ]
+  },
+  "8f3af4a6d6096ae5": {
+    "name": "bison3800",
+    "banks": [
+      "d3ab09c7"
+    ]
+  },
+  "aebbe86dff3fac68": {
+    "name": "crawler",
+    "banks": [
+      "14234db8",
+      "4a321fd8"
+    ]
+  },
+  "42dc813eb4c33611": {
+    "name": "kamacho",
+    "banks": [
+      "14234db8",
+      "4a321fd8"
+    ]
+  },
+  "b9b9435df4f32ce5": {
+    "name": "declasse500",
+    "banks": [
+      "6d6dbb12",
+      "a72f8b14"
+    ]
+  },
+  "0bf60e4074345147": {
+    "name": "picador",
+    "banks": [
+      "4ac4c019",
+      "d5164014"
+    ]
+  },
+  "b74b3dc9ef39491e": {
+    "name": "walton",
+    "banks": [
+      "13463aa6",
+      "7a16274c"
+    ]
+  },
+  "5003005b5d442414": {
+    "name": "bobcatxl",
+    "banks": [
+      "97e79219",
+      "ad2c7334"
+    ]
+  },
+  "fdc2384703533c75": {
+    "name": "rancher",
+    "banks": [
+      "a4b838e5",
+      "a4bb98cf"
+    ]
+  },
+  "896c98e9e590c2eb": {
+    "name": "yosemite1500",
+    "banks": [
+      "8d10cad6",
+      "ccf2c145"
+    ]
+  },
+  "e6d023b848f1a02c": {
+    "name": "rebel",
+    "banks": [
+      "14234db8",
+      "4a321fd8"
+    ]
+  },
+  "deac79748cd8cb2c": {
+    "name": "contender",
+    "banks": [
+      "057f8457",
+      "ad2eb115"
+    ]
+  },
+  "65a46d35b8a9cfad": {
+    "name": "ganado",
+    "banks": [
+      "14234db8",
+      "4a321fd8"
+    ]
+  },
+  "272cfea2b47c0a26": {
+    "name": "reclaimerclassic",
+    "banks": [
+      "0caf7dc7",
+      "89e03cc6"
+    ]
+  },
+  "fd9fb6022cd2e727": {
+    "name": "riataclassic",
+    "banks": [
+      "9b4d44c0",
+      "f84922ab"
+    ]
+  },
+  "72ff33cb56cbafcb": {
+    "name": "caracara4x4",
+    "banks": [
+      "d3ab09c7"
+    ]
+  },
+  "f8725d4d916c3935": {
+    "name": "montagnepu",
+    "banks": [
+      "8d10cad6",
+      "ccf2c145"
+    ]
+  },
+  "2c53994d504cb073": {
+    "name": "reclaimer",
+    "banks": [
+      "13463aa6",
+      "7a16274c"
+    ]
+  },
+  "1798b68c10f9c5d6": {
+    "name": "riata",
+    "banks": [
+      "43bfef66",
+      "879b752f"
+    ]
+  },
+  "5414b212485df7c9": {
+    "name": "sandking_4dr",
+    "banks": [
+      "2baf40a8"
+    ]
+  },
+  "0bc314db3e5ff14f": {
+    "name": "sandkingxt",
+    "banks": [
+      "2baf40a8"
+    ]
+  },
+  "5e9e7a5f19dc7a1a": {
+    "name": "buccaneer",
+    "banks": [
+      "0caf7dc7",
+      "89e03cc6"
+    ]
+  },
+  "89a0fb6c8537830e": {
+    "name": "gauntlet5",
+    "banks": [
+      "4ac4c019",
+      "d5164014"
+    ]
+  },
+  "1e4c5b339626c217": {
+    "name": "gauntlet4",
+    "banks": [
+      "057f8457",
+      "ad2eb115"
+    ]
+  },
+  "3a3b70bc9faedee9": {
+    "name": "yosemite",
+    "banks": [
+      "4ac4c019",
+      "d5164014"
+    ]
+  },
+  "263bed25be0a4afa": {
+    "name": "impaler6",
+    "banks": [
+      "97e79219",
+      "ad2c7334"
+    ]
+  },
+  "6b51dde796318472": {
+    "name": "chino",
+    "banks": [
+      "97e79219",
+      "ad2c7334"
+    ]
+  },
+  "7d409a35dad5745b": {
+    "name": "phoenix",
+    "banks": [
+      "182aba7f",
+      "bea5ce09"
+    ]
+  },
+  "fd7543f31248ca3a": {
+    "name": "ruiner",
+    "banks": [
+      "ab6969ec",
+      "df30f8c8"
+    ]
+  },
+  "a6476a758597b199": {
+    "name": "deviant",
+    "banks": [
+      "ab6969ec",
+      "df30f8c8"
+    ]
+  },
+  "2f81c06cc0a606b0": {
+    "name": "hustler",
+    "banks": [
+      "ab6969ec",
+      "df30f8c8"
+    ]
+  },
+  "c5101d817a676095": {
+    "name": "slamvan",
+    "banks": [
+      "6d6dbb12",
+      "a72f8b14"
+    ]
+  },
+  "01a1ae9ab2380f78": {
+    "name": "dominator",
+    "banks": [
+      "057f8457",
+      "ad2eb115"
+    ]
+  },
+  "72d7bf7ed381ca0c": {
+    "name": "dominator9",
+    "banks": [
+      "3bceb42c",
+      "69a5988d"
+    ]
+  },
+  "ab8a9425d879b1c4": {
+    "name": "montagne",
+    "banks": [
+      "2116939c",
+      "99b8f955"
+    ]
+  },
+  "d3a19cece719c563": {
+    "name": "elegy",
+    "banks": [
+      "d17325ba",
+      "fec58583"
+    ]
+  },
+  "d97cb42a0c5cc67d": {
+    "name": "paragon",
+    "banks": [
+      "657a2920",
+      "94b0c853"
+    ]
+  },
+  "503d4b6178ed53ff": {
+    "name": "schafter3",
+    "banks": [
+      "3a846f6e",
+      "c35ff308"
+    ]
+  },
+  "4a107770fe63d53a": {
+    "name": "buffalo",
+    "banks": [
+      "3bceb42c",
+      "69a5988d"
+    ]
+  },
+  "4892be1f9e76de37": {
+    "name": "banshee",
+    "banks": [
+      "5586d19a",
+      "75beface"
+    ]
+  },
+  "17e47fd641c94862": {
+    "name": "sultan",
+    "banks": [
+      "c36151a1",
+      "d202fb6b"
+    ]
+  },
+  "ab50f48174204e80": {
+    "name": "carbonizzare",
+    "banks": [
+      "0984b9e0",
+      "e41b693c"
+    ]
+  },
+  "eaaf21f38026627d": {
+    "name": "coquette",
+    "banks": [
+      "48f18e30",
+      "63dda26d"
+    ]
+  },
+  "96f79e5e3405b7e9": {
+    "name": "coquette4",
+    "banks": [
+      "85298ef1",
+      "e41199d1"
+    ]
+  },
+  "4c4015feb328af2c": {
+    "name": "futo",
+    "banks": [
+      "3b2efb8e",
+      "a3b7e3fe"
+    ]
+  },
+  "f061c09618df81f2": {
+    "name": "comet7",
+    "banks": [
+      "7aad37c0",
+      "ea39f060"
+    ]
+  },
+  "45f41128d3e3cce2": {
+    "name": "growler",
+    "banks": [
+      "7aad37c0",
+      "ea39f060"
+    ]
+  },
+  "d15b07ba93b816bd": {
+    "name": "hermes",
+    "banks": [
+      "97e79219",
+      "ad2c7334"
+    ]
+  },
+  "3ff96578a9e94cce": {
+    "name": "manana",
+    "banks": [
+      "0caf7dc7",
+      "89e03cc6"
+    ]
+  },
+  "3d45e1e69ec09232": {
+    "name": "tulip",
+    "banks": [
+      "4ac4c019",
+      "d5164014"
+    ]
+  },
+  "4d2a4f546914f0a4": {
+    "name": "vamos",
+    "banks": [
+      "ab6969ec",
+      "df30f8c8"
+    ]
+  },
+  "606b327520962239": {
+    "name": "tulip2",
+    "banks": [
+      "4ac4c019",
+      "d5164014"
+    ]
+  },
+  "a7f6af9f0637077c": {
+    "name": "cheetah2",
+    "banks": [
+      "67a60e4c",
+      "e1cf23b1"
+    ]
+  },
+  "d71b36a1bd18a62c": {
+    "name": "coquette2",
+    "banks": [
+      "182aba7f",
+      "bea5ce09"
+    ]
+  },
+  "541613f9417c82ba": {
+    "name": "infernus2",
+    "banks": [
+      "518d4bdc",
+      "8c6318d9"
+    ]
+  },
+  "e5735c4129014981": {
+    "name": "stanier55",
+    "banks": [
+      "0caf7dc7",
+      "89e03cc6"
+    ]
+  },
+  "e2db600c92ac9f01": {
+    "name": "zorrusso",
+    "banks": [
+      "2383a45d",
+      "8c49833a"
+    ]
+  },
+  "fc18ef4cce88602d": {
+    "name": "italirsx",
+    "banks": [
+      "85298ef1",
+      "e41199d1"
+    ]
+  },
+  "c5dfeb180225a12a": {
+    "name": "tempesta",
+    "banks": [
+      "2383a45d",
+      "8c49833a"
+    ]
+  },
+  "b6d4dcd1e5accbe0": {
+    "name": "vitello",
+    "banks": [
+      "bfc35d96",
+      "eb376b59"
+    ]
+  },
+  "53a3f4ae497e0c3b": {
+    "name": "furia",
+    "banks": [
+      "85298ef1",
+      "e41199d1"
+    ]
+  },
+  "9132b1fa6b156c7c": {
+    "name": "emerus",
+    "banks": [
+      "518d4bdc",
+      "8c6318d9"
+    ]
+  },
+  "98616824b640027a": {
+    "name": "thrax",
+    "banks": [
+      "bfc35d96",
+      "eb376b59"
+    ]
+  },
+  "e1548070616d0eaa": {
+    "name": "bfinjection4",
+    "banks": [
+      "7fe54993",
+      "96662ef2"
+    ]
+  },
+  "ae4c6db4025ab2fe": {
+    "name": "bandito",
+    "banks": [
+      "9b4d44c0",
+      "f84922ab"
+    ]
+  },
+  "1064ea864c37f874": {
+    "name": "swamp",
+    "banks": [
+      "ab6969ec",
+      "df30f8c8"
+    ]
+  },
+  "047f7e807b407545": {
+    "name": "outlaw",
+    "banks": [
+      "dbc2bf23",
+      "deaa9f55"
+    ]
+  },
+  "f72d33977c9e3bbb": {
+    "name": "blazer4",
+    "banks": [
+      "02d10efa",
+      "5cd241de"
+    ]
+  },
+  "a3ba78a119b73731": {
+    "name": "guardiantx2",
+    "banks": [
+      "2baf40a8"
+    ]
+  },
+  "cece28cc3ed61d3e": {
+    "name": "spritz",
+    "banks": [
+      "6957a4c6"
+    ]
+  },
+  "9694ffec76339500": {
+    "name": "youga2",
+    "banks": [
+      "9b4d44c0",
+      "f84922ab"
+    ]
+  },
+  "96e180fbd7265f71": {
+    "name": "yougaxl",
+    "banks": [
+      "f6b2ae67"
+    ]
+  },
+  "afb9906d03f76a66": {
+    "name": "minivan",
+    "banks": [
+      "347a63c3",
+      "ff4b3531"
+    ]
+  },
+  "efbde46d13a6e565": {
+    "name": "boxville",
+    "banks": [
+      "189b5b1e",
+      "978b230d"
+    ]
+  },
+  "17cbd2686317a450": {
+    "name": "taco",
+    "banks": [
+      "189b5b1e",
+      "978b230d"
+    ]
+  },
+  "6d2e53bdc0867be1": {
+    "name": "burrito",
+    "banks": [
+      "a4b838e5",
+      "a4bb98cf"
+    ]
+  },
+  "bcaf15c845737bdd": {
+    "name": "vivanite",
+    "banks": [
+      "347a63c3",
+      "ff4b3531"
+    ]
+  },
+  "21d5061307a28edc": {
+    "name": "journey",
+    "banks": [
+      "7720f471"
+    ]
+  },
+  "f1f7ff01f23fe089": {
+    "name": "rumpo",
+    "banks": [
+      "a4b838e5",
+      "a4bb98cf"
+    ]
+  },
+  "72b512241f9bb986": {
+    "name": "shifter",
+    "banks": [
+      "6957a4c6"
+    ]
+  },
+  "c38702a78b32861b": {
+    "name": "shuttle",
+    "banks": [
+      "6957a4c6"
+    ]
+  },
+  "fbe64412fd712ce6": {
+    "name": "speedo",
+    "banks": [
+      "f6b2ae67"
+    ]
+  },
+  "071f190f26c024cc": {
+    "name": "moocher",
+    "banks": [
+      "a4b838e5",
+      "a4bb98cf"
+    ]
+  },
+  "c63881012176a9d4": {
+    "name": "enduro",
+    "banks": [
+      "02d10efa",
+      "5cd241de"
+    ]
+  },
+  "bbe573f0b7da49a8": {
+    "name": "double",
+    "banks": [
+      "4d234b95",
+      "c4f59bea"
+    ]
+  },
+  "94a0ad092c470c9d": {
+    "name": "avarus",
+    "banks": [
+      "035456c5",
+      "cd3769c6"
+    ]
+  },
+  "502184dcceadec47": {
+    "name": "manchez",
+    "banks": [
+      "5fc23d3d",
+      "6f4c695c"
+    ]
+  },
+  "10d323d555ac74db": {
+    "name": "sanchez",
+    "banks": [
+      "82b6636e",
+      "e7f4803f"
+    ]
+  },
+  "736d06980a834213": {
+    "name": "carbonrs",
+    "banks": [
+      "48e35307",
+      "d7aed7c0"
+    ]
+  },
+  "a4e829b7e368ef47": {
+    "name": "nimbe",
+    "banks": [
+      "4832c4eb",
+      "9a7c28a3"
+    ]
+  },
+  "074c429dde950bc5": {
+    "name": "sfb1000",
+    "banks": [
+      "48e35307",
+      "d7aed7c0"
+    ]
+  },
+  "303fce14bf767611": {
+    "name": "alvinov1",
+    "banks": [
+      "09bc4e5f",
+      "60fc041d"
+    ]
+  },
+  "87b6c9b709dd0b2f": {
+    "name": "esskey",
+    "banks": [
+      "20f6883c",
+      "bab755ae"
+    ]
+  },
+  "3e6c5cf47eb6609d": {
+    "name": "lectro",
+    "banks": [
+      "48e35307",
+      "d7aed7c0"
+    ]
+  },
+  "5cc62112f58b4e42": {
+    "name": "ragno",
+    "banks": [
+      "1bc4fe48",
+      "b8a05dfb"
+    ]
+  },
+  "0664e3ecef2012c2": {
+    "name": "cliffhanger",
+    "banks": [
+      "b0b95ba5",
+      "d9989e30"
+    ]
+  },
+  "a31effe428b7274c": {
+    "name": "nightblade2",
+    "banks": [
+      "605b7e2d",
+      "b26c91ea"
+    ]
+  },
+  "9e726dffc8d22dec": {
+    "name": "sovereign107",
+    "banks": [
+      "035456c5",
+      "cd3769c6"
+    ]
+  },
+  "abc6a0af403d7b74": {
+    "name": "zombieb",
+    "banks": [
+      "20f6883c",
+      "bab755ae"
+    ]
+  },
+  "c7f646cd87f9a2f4": {
+    "name": "fcr",
+    "banks": [
+      "4d234b95",
+      "c4f59bea"
+    ]
+  },
+  "64c00b97dcd65192": {
+    "name": "aphid",
+    "banks": [
+      "20f6883c",
+      "bab755ae"
+    ]
+  },
+  "0bb9fdefc4bde3db": {
+    "name": "riot",
+    "banks": [
+      "c4b0841f"
+    ]
+  },
+  "3b0670bea7102573": {
+    "name": "ambulance",
+    "banks": [
+      "a4b838e5",
+      "a4bb98cf"
+    ]
+  },
+  "4987c27afc041e6d": {
+    "name": "ambulance2",
+    "banks": [
+      "c4b0841f"
+    ]
+  },
+  "9f174535f0776a5b": {
+    "name": "firetruk2",
+    "banks": [
+      "189b5b1e",
+      "978b230d"
+    ]
+  },
+  "3e44c05a19e2ebbd": {
+    "name": "apc",
+    "banks": [
+      "c4b0841f"
+    ]
+  },
+  "833f7939ecb6a4e3": {
+    "name": "rhino",
+    "banks": [
+      "e22c0a25"
+    ]
+  },
+  "4f0a932de35a0e73": {
+    "name": "ridgway",
+    "banks": [
+      "c4b0841f"
+    ]
+  },
+  "8fdcf2bd589c7ca0": {
+    "name": "rentalbus",
+    "banks": [
+      "a4b838e5",
+      "a4bb98cf"
+    ]
+  },
+  "eebae6ad3830e800": {
+    "name": "airbus",
+    "banks": [
+      "0b1bf6eb"
+    ]
+  },
+  "684a6b97b6b0ac27": {
+    "name": "bus2",
+    "banks": [
+      "0b1bf6eb"
+    ]
+  },
+  "49bcb0cd2d5cee43": {
+    "name": "coach",
+    "banks": [
+      "189b5b1e",
+      "978b230d"
+    ]
+  },
+  "2559ba9e0e35b891": {
+    "name": "trotter",
+    "banks": [
+      "f6b2ae67"
+    ]
+  },
+  "ddef8843112b2f92": {
+    "name": "biff",
+    "banks": [
+      "05d0ae83"
+    ]
+  },
+  "a2d98d0bff75babb": {
+    "name": "hauler",
+    "banks": [
+      "189b5b1e",
+      "978b230d"
+    ]
+  },
+  "813b4b530e463889": {
+    "name": "brigade",
+    "banks": [
+      "d3ab09c7"
+    ]
+  },
+  "37bbc46694970469": {
+    "name": "wastelander",
+    "banks": [
+      "0caf7dc7",
+      "89e03cc6"
+    ]
+  },
+  "b1aabbe379e6c06b": {
+    "name": "benson",
+    "banks": [
+      "c4b0841f"
+    ]
+  },
+  "bd6121ad56729dc4": {
+    "name": "stockade",
+    "banks": [
+      "c4b0841f"
+    ]
+  },
+  "efa16c1fc306c197": {
+    "name": "phantom3",
+    "banks": [
+      "0b1bf6eb"
+    ]
+  },
+  "449a8943a9da8b26": {
+    "name": "mb210",
+    "banks": [
+      "3c1663ca"
+    ]
+  },
+  "585d8e38d55ed8b4": {
+    "name": "iota",
+    "banks": [
+      "3c1663ca"
+    ]
+  },
+  "2e5f37f8732e594f": {
+    "name": "mule",
+    "banks": [
+      "3c1663ca"
+    ]
+  },
+  "d9dfb2a33dcc6cd0": {
+    "name": "packer",
+    "banks": [
+      "05d0ae83"
+    ]
+  },
+  "090032e09079f6fe": {
+    "name": "bison1800",
+    "banks": [
+      "d3ab09c7"
+    ]
+  },
+  "c5d7b9cd1ca9d5de": {
+    "name": "digger",
+    "banks": [
+      "c4b0841f"
+    ]
+  },
+  "81641535832fbd74": {
+    "name": "tiptruck",
+    "banks": [
+      "189b5b1e",
+      "978b230d"
+    ]
+  },
+  "4b82320cc5293143": {
+    "name": "verus",
+    "banks": [
+      "5fc23d3d",
+      "6f4c695c"
+    ]
+  },
+  "db4399e43a1c19de": {
+    "name": "bulldozer",
+    "banks": [
+      "0b1bf6eb"
+    ]
+  },
+  "a8e5b3b75595f855": {
+    "name": "rubble",
+    "banks": [
+      "05d0ae83"
+    ]
+  },
+  "fda9bea1d416f987": {
+    "name": "blast",
+    "banks": [
+      "5fc23d3d",
+      "6f4c695c"
+    ]
+  },
+  "f93024c990fa5bee": {
+    "name": "crane",
+    "banks": [
+      "0b1bf6eb"
+    ]
+  },
+  "14a504b2366c4081": {
+    "name": "dump",
+    "banks": [
+      "c4b0841f"
+    ]
+  },
+  "61e7a0a5901b7f5c": {
+    "name": "ripley",
+    "banks": [
+      "c4b0841f"
+    ]
+  },
+  "f5ccdb992ca0bfd0": {
+    "name": "airtug",
+    "banks": [
+      "c4b0841f"
+    ]
+  },
+  "1e24e10baa8f013a": {
+    "name": "forklift",
+    "banks": [
+      "c4b0841f"
+    ]
+  },
+  "e335f1738a073feb": {
+    "name": "telehandler",
+    "banks": [
+      "ba78147e"
+    ]
+  },
+  "3f0d910b190db6fc": {
+    "name": "towtruck",
+    "banks": [
+      "2baf40a8"
+    ]
+  },
+  "384976e3228fb145": {
+    "name": "tractor2",
+    "banks": [
+      "ba78147e"
+    ]
+  },
+  "ef09b242b682b9a9": {
+    "name": "furrowtc2350",
+    "banks": [
+      "ba78147e"
+    ]
+  }
+}

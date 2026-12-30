@@ -1,0 +1,70 @@
+{
+  "config_sha256": "4be33648f35b01a16078319e5d39a129c1c868fe2d95bed22282d814a250b143",
+  "sound_sha256": "6ee6638ac7f5b1ad308a6f6971500434b1f03272a02cf14daa3efe2ebd236a7d",
+  "turbo_configurations": 40,
+  "direct_component_configs": 10,
+  "null_secondary_sound_refs": 40,
+  "main_roots": 39,
+  "type44_branches": 36,
+  "branch_waves": [
+    {
+      "bank": "fcde8b62",
+      "wave": "0024ef92",
+      "branch_nodes": [
+        "08a5793e"
+      ],
+      "other_leaf_nodes": 0
+    },
+    {
+      "bank": "fcde8b62",
+      "wave": "03d036eb",
+      "branch_nodes": [
+        "af1745bb"
+      ],
+      "other_leaf_nodes": 0
+    },
+    {
+      "bank": "fcde8b62",
+      "wave": "04c938de",
+      "branch_nodes": [
+        "0c2828c7",
+        "d99e5981",
+        "e0a3293a"
+      ],
+      "other_leaf_nodes": 34
+    },
+    {
+      "bank": "fcde8b62",
+      "wave": "09ed0326",
+      "branch_nodes": [
+        "99441a15"
+      ],
+      "other_leaf_nodes": 0
+    },
+    {
+      "bank": "fcde8b62",
+      "wave": "10ce90e8",
+      "branch_nodes": [
+        "6430afef"
+      ],
+      "other_leaf_nodes": 0
+    },
+    {
+      "bank": "fcde8b62",
+      "wave": "1687dc5b",
+      "branch_nodes": [
+        "f2f4cddd"
+      ],
+      "other_leaf_nodes": 7
+    },
+    {
+      "bank": "fcde8b62",
+      "wave": "1d8f6a69",
+      "branch_nodes": [
+        "bcbbe104"
+      ],
+      "other_leaf_nodes": 0
+    }
+  ],
+  "qualification": "Graph membership only. Exact audible role and gain field still require verification."
+}

@@ -1,0 +1,1983 @@
+{
+  "sha256": "b345a0b34380d5a61cefef6acbd94bcca59c03a1553c67b6e12424ba37f884a5",
+  "streams": 657,
+  "codecs": {
+    "11": 657
+  },
+  "scope": "bank-local collision checks and offline decode; no acoustic classification or in-game gain proof",
+  "turbo_variable": [
+    {
+      "wave": "0024ef92",
+      "channels": 1,
+      "samples": 96000,
+      "packets": 102,
+      "max_packet_bytes": 120,
+      "rms_dbfs": -15.29,
+      "peak": 0.708276,
+      "envelope_dbfs": [
+        -15.38,
+        -16.59,
+        -14.05,
+        -14.57,
+        -14.96,
+        -16.19,
+        -15.99,
+        -15.01,
+        -16.98,
+        -16.86,
+        -16.12,
+        -12.87,
+        -14.89,
+        -15.75,
+        -17.09,
+        -13.63,
+        -14.44,
+        -15.22,
+        -15.2,
+        -17.23
+      ],
+      "exclusive_packets_in_this_bank": 102,
+      "cross_effect_packets": 0
+    },
+    {
+      "wave": "03d036eb",
+      "channels": 1,
+      "samples": 96000,
+      "packets": 102,
+      "max_packet_bytes": 120,
+      "rms_dbfs": -16.98,
+      "peak": 0.661845,
+      "envelope_dbfs": [
+        -15.42,
+        -18.13,
+        -17.22,
+        -14.98,
+        -17.94,
+        -17.55,
+        -17.95,
+        -17.17,
+        -16.74,
+        -16.86,
+        -18.29,
+        -18.06,
+        -17.77,
+        -17.27,
+        -16.98,
+        -17.9,
+        -15.43,
+        -17.07,
+        -16.61,
+        -16.33
+      ],
+      "exclusive_packets_in_this_bank": 102,
+      "cross_effect_packets": 0
+    },
+    {
+      "wave": "09ed0326",
+      "channels": 1,
+      "samples": 96000,
+      "packets": 102,
+      "max_packet_bytes": 119,
+      "rms_dbfs": -16.12,
+      "peak": 0.682223,
+      "envelope_dbfs": [
+        -16.01,
+        -16.52,
+        -16.73,
+        -16.44,
+        -16.53,
+        -16.5,
+        -16.74,
+        -16.6,
+        -15.62,
+        -15.16,
+        -16.05,
+        -15.17,
+        -16.38,
+        -15.72,
+        -17.08,
+        -15.91,
+        -16.24,
+        -16.32,
+        -15.67,
+        -15.72
+      ],
+      "exclusive_packets_in_this_bank": 102,
+      "cross_effect_packets": 0
+    },
+    {
+      "wave": "1687dc5b",
+      "channels": 1,
+      "samples": 96000,
+      "packets": 102,
+      "max_packet_bytes": 120,
+      "rms_dbfs": -16.09,
+      "peak": 0.646094,
+      "envelope_dbfs": [
+        -16.71,
+        -17.36,
+        -16.05,
+        -15.66,
+        -14.6,
+        -14.61,
+        -15.88,
+        -15.41,
+        -16.27,
+        -16.47,
+        -16.68,
+        -15.94,
+        -16.36,
+        -17.08,
+        -15.92,
+        -16.22,
+        -17.14,
+        -16.79,
+        -16.71,
+        -15.31
+      ],
+      "exclusive_packets_in_this_bank": 102,
+      "cross_effect_packets": 0
+    },
+    {
+      "wave": "1d8f6a69",
+      "channels": 1,
+      "samples": 96000,
+      "packets": 102,
+      "max_packet_bytes": 120,
+      "rms_dbfs": -16.01,
+      "peak": 0.704074,
+      "envelope_dbfs": [
+        -15.73,
+        -16.12,
+        -16.35,
+        -16.56,
+        -15.77,
+        -15.48,
+        -16.55,
+        -15.83,
+        -15.16,
+        -16.1,
+        -15.72,
+        -15.62,
+        -16.48,
+        -15.91,
+        -16.69,
+        -15.79,
+        -15.77,
+        -16.08,
+        -16.68,
+        -16.13
+      ],
+      "exclusive_packets_in_this_bank": 102,
+      "cross_effect_packets": 0
+    }
+  ],
+  "dry_pop_graph": [
+    {
+      "wave": "00011645",
+      "channels": 1,
+      "samples": 3667,
+      "packets": 6,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -9.71,
+      "peak": 0.934551,
+      "envelope_dbfs": [
+        -9.71
+      ],
+      "exclusive_packets_in_this_bank": 6,
+      "cross_effect_packets": 0
+    },
+    {
+      "wave": "001fd681",
+      "channels": 1,
+      "samples": 5925,
+      "packets": 9,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -11.94,
+      "peak": 0.935658,
+      "envelope_dbfs": [
+        -11.03
+      ],
+      "exclusive_packets_in_this_bank": 9,
+      "cross_effect_packets": 0
+    },
+    {
+      "wave": "00b00f5f",
+      "channels": 1,
+      "samples": 6688,
+      "packets": 9,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -8.94,
+      "peak": 1.094107,
+      "envelope_dbfs": [
+        -8.16
+      ],
+      "exclusive_packets_in_this_bank": 9,
+      "cross_effect_packets": 0
+    },
+    {
+      "wave": "010ce9c5",
+      "channels": 1,
+      "samples": 9639,
+      "packets": 13,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -17.63,
+      "peak": 0.804817,
+      "envelope_dbfs": [
+        -14.6,
+        -47.77
+      ],
+      "exclusive_packets_in_this_bank": 13,
+      "cross_effect_packets": 0
+    },
+    {
+      "wave": "013133ff",
+      "channels": 1,
+      "samples": 55934,
+      "packets": 61,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -17.85,
+      "peak": 0.84414,
+      "envelope_dbfs": [
+        -19.51,
+        -14.58,
+        -21.96,
+        -17.7,
+        -16.01,
+        -19.92,
+        -17.38,
+        -20.37,
+        -14.96,
+        -16.77,
+        -22.07,
+        -47.21
+      ],
+      "exclusive_packets_in_this_bank": 61,
+      "cross_effect_packets": 0
+    },
+    {
+      "wave": "0152dd47",
+      "channels": 1,
+      "samples": 7357,
+      "packets": 10,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -9.38,
+      "peak": 0.952843,
+      "envelope_dbfs": [
+        -8.37,
+        -12.34
+      ],
+      "exclusive_packets_in_this_bank": 10,
+      "cross_effect_packets": 0
+    },
+    {
+      "wave": "016a52b5",
+      "channels": 1,
+      "samples": 5303,
+      "packets": 8,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -12.31,
+      "peak": 0.889631,
+      "envelope_dbfs": [
+        -11.88
+      ],
+      "exclusive_packets_in_this_bank": 8,
+      "cross_effect_packets": 0
+    },
+    {
+      "wave": "027a70b3",
+      "channels": 1,
+      "samples": 13799,
+      "packets": 17,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -18.36,
+      "peak": 0.882959,
+      "envelope_dbfs": [
+        -13.77,
+        -54.68,
+        -75.39
+      ],
+      "exclusive_packets_in_this_bank": 17,
+      "cross_effect_packets": 0
+    },
+    {
+      "wave": "02b27187",
+      "channels": 1,
+      "samples": 87311,
+      "packets": 93,
+      "max_packet_bytes": 80,
+      "rms_dbfs": -16.43,
+      "peak": 0.940598,
+      "envelope_dbfs": [
+        -18.83,
+        -17.96,
+        -14.11,
+        -15.35,
+        -21.02,
+        -15.67,
+        -15.63,
+        -15.77,
+        -18.25,
+        -13.99,
+        -13.98,
+        -16.11,
+        -20.11,
+        -16.8,
+        -15.55,
+        -17.12,
+        -17.46,
+        -18.92
+      ],
+      "exclusive_packets_in_this_bank": 90,
+      "cross_effect_packets": 3
+    },
+    {
+      "wave": "032f9643",
+      "channels": 1,
+      "samples": 7734,
+      "packets": 11,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -11.09,
+      "peak": 1.126459,
+      "envelope_dbfs": [
+        -9.02,
+        -42.5
+      ],
+      "exclusive_packets_in_this_bank": 11,
+      "cross_effect_packets": 0
+    },
+    {
+      "wave": "034a6d97",
+      "channels": 1,
+      "samples": 19110,
+      "packets": 22,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -14.61,
+      "peak": 0.960806,
+      "envelope_dbfs": [
+        -8.84,
+        -21.54,
+        -54.92,
+        -83.66
+      ],
+      "exclusive_packets_in_this_bank": 21,
+      "cross_effect_packets": 1
+    },
+    {
+      "wave": "0419f9c6",
+      "channels": 1,
+      "samples": 15533,
+      "packets": 19,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -15.87,
+      "peak": 0.828915,
+      "envelope_dbfs": [
+        -10.77,
+        -43.05,
+        -69.01
+      ],
+      "exclusive_packets_in_this_bank": 19,
+      "cross_effect_packets": 0
+    },
+    {
+      "wave": "04385ece",
+      "channels": 1,
+      "samples": 6514,
+      "packets": 9,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -10.74,
+      "peak": 1.3778,
+      "envelope_dbfs": [
+        -9.41
+      ],
+      "exclusive_packets_in_this_bank": 9,
+      "cross_effect_packets": 0
+    },
+    {
+      "wave": "0456569d",
+      "channels": 1,
+      "samples": 7896,
+      "packets": 11,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -8.8,
+      "peak": 0.947522,
+      "envelope_dbfs": [
+        -7.76,
+        -11.19
+      ],
+      "exclusive_packets_in_this_bank": 11,
+      "cross_effect_packets": 0
+    },
+    {
+      "wave": "04ac1f9a",
+      "channels": 1,
+      "samples": 5711,
+      "packets": 8,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -10.87,
+      "peak": 0.987032,
+      "envelope_dbfs": [
+        -10.11
+      ],
+      "exclusive_packets_in_this_bank": 8,
+      "cross_effect_packets": 0
+    },
+    {
+      "wave": "04adbaec",
+      "channels": 1,
+      "samples": 55274,
+      "packets": 60,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -16.36,
+      "peak": 0.863639,
+      "envelope_dbfs": [
+        -19.97,
+        -14.38,
+        -15.38,
+        -14.21,
+        -13.97,
+        -16.64,
+        -19.07,
+        -22.0,
+        -16.36,
+        -19.36,
+        -15.8,
+        -16.51
+      ],
+      "exclusive_packets_in_this_bank": 60,
+      "cross_effect_packets": 0
+    },
+    {
+      "wave": "04d52fcb",
+      "channels": 1,
+      "samples": 8003,
+      "packets": 11,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -11.94,
+      "peak": 0.870804,
+      "envelope_dbfs": [
+        -9.72,
+        -41.36
+      ],
+      "exclusive_packets_in_this_bank": 11,
+      "cross_effect_packets": 0
+    },
+    {
+      "wave": "050a3117",
+      "channels": 1,
+      "samples": 13895,
+      "packets": 17,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -13.68,
+      "peak": 0.987104,
+      "envelope_dbfs": [
+        -9.15,
+        -26.19,
+        -67.4
+      ],
+      "exclusive_packets_in_this_bank": 17,
+      "cross_effect_packets": 0
+    },
+    {
+      "wave": "0663303f",
+      "channels": 1,
+      "samples": 12990,
+      "packets": 16,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -19.18,
+      "peak": 0.809603,
+      "envelope_dbfs": [
+        -14.9,
+        -35.3,
+        -52.03
+      ],
+      "exclusive_packets_in_this_bank": 16,
+      "cross_effect_packets": 0
+    },
+    {
+      "wave": "066a5cb8",
+      "channels": 1,
+      "samples": 8269,
+      "packets": 11,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -12.4,
+      "peak": 0.981422,
+      "envelope_dbfs": [
+        -10.04,
+        -39.05
+      ],
+      "exclusive_packets_in_this_bank": 11,
+      "cross_effect_packets": 0
+    },
+    {
+      "wave": "067b3e8c",
+      "channels": 1,
+      "samples": 14791,
+      "packets": 18,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -13.69,
+      "peak": 0.82591,
+      "envelope_dbfs": [
+        -8.81,
+        -34.86,
+        -53.62
+      ],
+      "exclusive_packets_in_this_bank": 18,
+      "cross_effect_packets": 0
+    },
+    {
+      "wave": "06971d01",
+      "channels": 1,
+      "samples": 5197,
+      "packets": 8,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -12.34,
+      "peak": 0.892983,
+      "envelope_dbfs": [
+        -12.0
+      ],
+      "exclusive_packets_in_this_bank": 8,
+      "cross_effect_packets": 0
+    },
+    {
+      "wave": "0759c016",
+      "channels": 1,
+      "samples": 14711,
+      "packets": 18,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -13.08,
+      "peak": 0.88069,
+      "envelope_dbfs": [
+        -8.23,
+        -33.34,
+        -54.65
+      ],
+      "exclusive_packets_in_this_bank": 18,
+      "cross_effect_packets": 0
+    },
+    {
+      "wave": "07cb9d89",
+      "channels": 1,
+      "samples": 8426,
+      "packets": 11,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -10.43,
+      "peak": 0.901943,
+      "envelope_dbfs": [
+        -9.31,
+        -12.57
+      ],
+      "exclusive_packets_in_this_bank": 11,
+      "cross_effect_packets": 0
+    },
+    {
+      "wave": "07e5e40d",
+      "channels": 1,
+      "samples": 9682,
+      "packets": 13,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -19.72,
+      "peak": 0.862729,
+      "envelope_dbfs": [
+        -16.68,
+        -46.59
+      ],
+      "exclusive_packets_in_this_bank": 13,
+      "cross_effect_packets": 0
+    },
+    {
+      "wave": "07f71d6b",
+      "channels": 1,
+      "samples": 49461,
+      "packets": 54,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -15.62,
+      "peak": 0.902254,
+      "envelope_dbfs": [
+        -15.42,
+        -9.8,
+        -14.7,
+        -37.68,
+        -56.92,
+        -16.12,
+        -11.34,
+        -36.41,
+        -57.12,
+        -17.79
+      ],
+      "exclusive_packets_in_this_bank": 52,
+      "cross_effect_packets": 2
+    },
+    {
+      "wave": "080d7642",
+      "channels": 1,
+      "samples": 9594,
+      "packets": 12,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -12.82,
+      "peak": 0.888483,
+      "envelope_dbfs": [
+        -9.81,
+        -42.14
+      ],
+      "exclusive_packets_in_this_bank": 12,
+      "cross_effect_packets": 0
+    },
+    {
+      "wave": "084e3afd",
+      "channels": 1,
+      "samples": 12832,
+      "packets": 16,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -10.65,
+      "peak": 0.970296,
+      "envelope_dbfs": [
+        -7.03,
+        -15.25,
+        -25.79
+      ],
+      "exclusive_packets_in_this_bank": 16,
+      "cross_effect_packets": 0
+    },
+    {
+      "wave": "086ee720",
+      "channels": 1,
+      "samples": 6289,
+      "packets": 9,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -10.7,
+      "peak": 0.987868,
+      "envelope_dbfs": [
+        -9.57
+      ],
+      "exclusive_packets_in_this_bank": 9,
+      "cross_effect_packets": 0
+    },
+    {
+      "wave": "088360e8",
+      "channels": 1,
+      "samples": 5128,
+      "packets": 8,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -11.11,
+      "peak": 0.900756,
+      "envelope_dbfs": [
+        -10.82
+      ],
+      "exclusive_packets_in_this_bank": 8,
+      "cross_effect_packets": 0
+    },
+    {
+      "wave": "08adc2ed",
+      "channels": 1,
+      "samples": 50068,
+      "packets": 55,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -17.27,
+      "peak": 0.854532,
+      "envelope_dbfs": [
+        -21.99,
+        -19.14,
+        -18.48,
+        -22.65,
+        -13.05,
+        -14.57,
+        -14.51,
+        -23.74,
+        -18.89,
+        -18.38
+      ],
+      "exclusive_packets_in_this_bank": 53,
+      "cross_effect_packets": 2
+    },
+    {
+      "wave": "0922b311",
+      "channels": 1,
+      "samples": 16821,
+      "packets": 20,
+      "max_packet_bytes": 80,
+      "rms_dbfs": -21.5,
+      "peak": 0.794649,
+      "envelope_dbfs": [
+        -200.0,
+        -85.07,
+        -16.29,
+        -25.93
+      ],
+      "exclusive_packets_in_this_bank": 10,
+      "cross_effect_packets": 10
+    },
+    {
+      "wave": "096b79d8",
+      "channels": 1,
+      "samples": 17593,
+      "packets": 21,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -14.74,
+      "peak": 1.014239,
+      "envelope_dbfs": [
+        -9.11,
+        -35.71,
+        -62.47,
+        -74.93
+      ],
+      "exclusive_packets_in_this_bank": 20,
+      "cross_effect_packets": 1
+    },
+    {
+      "wave": "09ce29df",
+      "channels": 1,
+      "samples": 5578,
+      "packets": 8,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -11.75,
+      "peak": 0.904399,
+      "envelope_dbfs": [
+        -11.1
+      ],
+      "exclusive_packets_in_this_bank": 8,
+      "cross_effect_packets": 0
+    },
+    {
+      "wave": "0a536222",
+      "channels": 1,
+      "samples": 54934,
+      "packets": 60,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -17.41,
+      "peak": 0.867726,
+      "envelope_dbfs": [
+        -11.85,
+        -12.91,
+        -20.97,
+        -17.55,
+        -49.02,
+        -16.16,
+        -22.57,
+        -55.95,
+        -69.71,
+        -14.49,
+        -34.25
+      ],
+      "exclusive_packets_in_this_bank": 58,
+      "cross_effect_packets": 2
+    },
+    {
+      "wave": "0a7f35c8",
+      "channels": 1,
+      "samples": 38583,
+      "packets": 43,
+      "max_packet_bytes": 80,
+      "rms_dbfs": -22.99,
+      "peak": 0.754835,
+      "envelope_dbfs": [
+        -200.0,
+        -20.68,
+        -30.08,
+        -20.3,
+        -20.41,
+        -21.07,
+        -59.13,
+        -23.36
+      ],
+      "exclusive_packets_in_this_bank": 34,
+      "cross_effect_packets": 9
+    },
+    {
+      "wave": "0abc6959",
+      "channels": 1,
+      "samples": 76103,
+      "packets": 82,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -15.18,
+      "peak": 0.740047,
+      "envelope_dbfs": [
+        -15.12,
+        -16.27,
+        -15.04,
+        -15.37,
+        -15.75,
+        -15.53,
+        -16.46,
+        -15.23,
+        -15.12,
+        -15.13,
+        -15.07,
+        -15.07,
+        -13.81,
+        -15.63,
+        -15.26,
+        -13.73
+      ],
+      "exclusive_packets_in_this_bank": 82,
+      "cross_effect_packets": 0
+    },
+    {
+      "wave": "0ac5bd36",
+      "channels": 1,
+      "samples": 9646,
+      "packets": 13,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -17.67,
+      "peak": 0.829268,
+      "envelope_dbfs": [
+        -14.64,
+        -46.58
+      ],
+      "exclusive_packets_in_this_bank": 13,
+      "cross_effect_packets": 0
+    },
+    {
+      "wave": "0ac7e38f",
+      "channels": 1,
+      "samples": 8496,
+      "packets": 11,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -11.71,
+      "peak": 1.200609,
+      "envelope_dbfs": [
+        -10.68,
+        -13.57
+      ],
+      "exclusive_packets_in_this_bank": 11,
+      "cross_effect_packets": 0
+    },
+    {
+      "wave": "0b0730b1",
+      "channels": 1,
+      "samples": 6804,
+      "packets": 10,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -7.78,
+      "peak": 1.070916,
+      "envelope_dbfs": [
+        -6.87
+      ],
+      "exclusive_packets_in_this_bank": 10,
+      "cross_effect_packets": 0
+    },
+    {
+      "wave": "0bcf0ad7",
+      "channels": 1,
+      "samples": 27929,
+      "packets": 32,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -26.7,
+      "peak": 0.777869,
+      "envelope_dbfs": [
+        -19.06,
+        -47.31,
+        -51.59,
+        -68.31,
+        -76.84,
+        -92.95
+      ],
+      "exclusive_packets_in_this_bank": 32,
+      "cross_effect_packets": 0
+    },
+    {
+      "wave": "0c1aac7d",
+      "channels": 1,
+      "samples": 7848,
+      "packets": 11,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -16.29,
+      "peak": 0.810704,
+      "envelope_dbfs": [
+        -14.16,
+        -44.32
+      ],
+      "exclusive_packets_in_this_bank": 11,
+      "cross_effect_packets": 0
+    },
+    {
+      "wave": "0c912903",
+      "channels": 1,
+      "samples": 5914,
+      "packets": 9,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -12.86,
+      "peak": 0.862047,
+      "envelope_dbfs": [
+        -11.95
+      ],
+      "exclusive_packets_in_this_bank": 9,
+      "cross_effect_packets": 0
+    },
+    {
+      "wave": "0cbc26f5",
+      "channels": 1,
+      "samples": 55039,
+      "packets": 60,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -14.52,
+      "peak": 0.87183,
+      "envelope_dbfs": [
+        -29.55,
+        -10.68,
+        -12.06,
+        -23.41,
+        -14.56,
+        -13.07,
+        -14.05,
+        -15.42,
+        -16.49,
+        -16.62,
+        -12.61
+      ],
+      "exclusive_packets_in_this_bank": 60,
+      "cross_effect_packets": 0
+    },
+    {
+      "wave": "0d180493",
+      "channels": 1,
+      "samples": 9701,
+      "packets": 13,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -8.33,
+      "peak": 1.003735,
+      "envelope_dbfs": [
+        -6.46,
+        -11.5
+      ],
+      "exclusive_packets_in_this_bank": 13,
+      "cross_effect_packets": 0
+    },
+    {
+      "wave": "0dd0c34d",
+      "channels": 1,
+      "samples": 9690,
+      "packets": 13,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -17.39,
+      "peak": 0.823489,
+      "envelope_dbfs": [
+        -14.34,
+        -44.31
+      ],
+      "exclusive_packets_in_this_bank": 13,
+      "cross_effect_packets": 0
+    },
+    {
+      "wave": "0e1ec7f7",
+      "channels": 1,
+      "samples": 19485,
+      "packets": 23,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -19.49,
+      "peak": 0.956246,
+      "envelope_dbfs": [
+        -13.42,
+        -39.73,
+        -65.39,
+        -76.68
+      ],
+      "exclusive_packets_in_this_bank": 21,
+      "cross_effect_packets": 2
+    },
+    {
+      "wave": "0e70aae0",
+      "channels": 1,
+      "samples": 9990,
+      "packets": 13,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -10.17,
+      "peak": 1.042226,
+      "envelope_dbfs": [
+        -8.76,
+        -11.73
+      ],
+      "exclusive_packets_in_this_bank": 13,
+      "cross_effect_packets": 0
+    },
+    {
+      "wave": "0e90737e",
+      "channels": 1,
+      "samples": 5121,
+      "packets": 8,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -11.27,
+      "peak": 0.937149,
+      "envelope_dbfs": [
+        -10.99
+      ],
+      "exclusive_packets_in_this_bank": 8,
+      "cross_effect_packets": 0
+    },
+    {
+      "wave": "0ede7e87",
+      "channels": 1,
+      "samples": 22517,
+      "packets": 26,
+      "max_packet_bytes": 80,
+      "rms_dbfs": -20.13,
+      "peak": 0.772776,
+      "envelope_dbfs": [
+        -200.0,
+        -18.22,
+        -36.18,
+        -17.07,
+        -18.15
+      ],
+      "exclusive_packets_in_this_bank": 18,
+      "cross_effect_packets": 8
+    },
+    {
+      "wave": "0f634ae9",
+      "channels": 1,
+      "samples": 82635,
+      "packets": 89,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -17.12,
+      "peak": 0.960312,
+      "envelope_dbfs": [
+        -14.79,
+        -16.05,
+        -16.12,
+        -22.64,
+        -16.39,
+        -14.49,
+        -17.29,
+        -17.15,
+        -15.49,
+        -16.37,
+        -18.14,
+        -18.15,
+        -17.87,
+        -18.01,
+        -16.39,
+        -19.65,
+        -26.86
+      ],
+      "exclusive_packets_in_this_bank": 87,
+      "cross_effect_packets": 2
+    },
+    {
+      "wave": "0fac79fa",
+      "channels": 1,
+      "samples": 5139,
+      "packets": 8,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -9.09,
+      "peak": 0.945697,
+      "envelope_dbfs": [
+        -8.8
+      ],
+      "exclusive_packets_in_this_bank": 8,
+      "cross_effect_packets": 0
+    },
+    {
+      "wave": "102387f3",
+      "channels": 1,
+      "samples": 9650,
+      "packets": 13,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -16.78,
+      "peak": 0.854458,
+      "envelope_dbfs": [
+        -13.75,
+        -47.91
+      ],
+      "exclusive_packets_in_this_bank": 12,
+      "cross_effect_packets": 1
+    },
+    {
+      "wave": "1030412b",
+      "channels": 1,
+      "samples": 26790,
+      "packets": 30,
+      "max_packet_bytes": 80,
+      "rms_dbfs": -23.19,
+      "peak": 0.806906,
+      "envelope_dbfs": [
+        -21.92,
+        -19.26,
+        -33.49,
+        -20.93,
+        -55.87,
+        -88.47
+      ],
+      "exclusive_packets_in_this_bank": 27,
+      "cross_effect_packets": 3
+    },
+    {
+      "wave": "10b0cbc4",
+      "channels": 1,
+      "samples": 9289,
+      "packets": 12,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -8.42,
+      "peak": 0.998779,
+      "envelope_dbfs": [
+        -6.54,
+        -12.21
+      ],
+      "exclusive_packets_in_this_bank": 12,
+      "cross_effect_packets": 0
+    },
+    {
+      "wave": "10e5b619",
+      "channels": 1,
+      "samples": 10635,
+      "packets": 14,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -18.19,
+      "peak": 0.804047,
+      "envelope_dbfs": [
+        -14.8,
+        -32.96
+      ],
+      "exclusive_packets_in_this_bank": 14,
+      "cross_effect_packets": 0
+    },
+    {
+      "wave": "10e9950f",
+      "channels": 1,
+      "samples": 12401,
+      "packets": 15,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -21.09,
+      "peak": 0.791956,
+      "envelope_dbfs": [
+        -16.97,
+        -49.46,
+        -79.65
+      ],
+      "exclusive_packets_in_this_bank": 15,
+      "cross_effect_packets": 0
+    },
+    {
+      "wave": "10fb863b",
+      "channels": 1,
+      "samples": 157064,
+      "packets": 166,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -21.03,
+      "peak": 0.803323,
+      "envelope_dbfs": [
+        -26.92,
+        -23.23,
+        -25.1,
+        -19.81,
+        -22.38,
+        -28.31,
+        -20.34,
+        -23.98,
+        -25.86,
+        -22.38,
+        -16.47,
+        -18.46,
+        -22.59,
+        -16.93,
+        -26.59,
+        -28.38,
+        -18.35,
+        -17.66,
+        -25.1,
+        -30.71,
+        -20.53,
+        -19.24,
+        -22.76,
+        -18.55,
+        -24.53,
+        -21.6,
+        -20.54,
+        -23.13,
+        -17.26,
+        -21.37,
+        -23.94,
+        -21.39,
+        -21.11
+      ],
+      "exclusive_packets_in_this_bank": 164,
+      "cross_effect_packets": 2
+    },
+    {
+      "wave": "112889e6",
+      "channels": 1,
+      "samples": 9655,
+      "packets": 13,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -17.97,
+      "peak": 0.851821,
+      "envelope_dbfs": [
+        -14.94,
+        -45.03
+      ],
+      "exclusive_packets_in_this_bank": 13,
+      "cross_effect_packets": 0
+    },
+    {
+      "wave": "1136f6b4",
+      "channels": 1,
+      "samples": 11110,
+      "packets": 14,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -19.84,
+      "peak": 0.805312,
+      "envelope_dbfs": [
+        -16.58,
+        -26.85
+      ],
+      "exclusive_packets_in_this_bank": 14,
+      "cross_effect_packets": 0
+    },
+    {
+      "wave": "117af2d6",
+      "channels": 1,
+      "samples": 6622,
+      "packets": 9,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -12.2,
+      "peak": 0.953618,
+      "envelope_dbfs": [
+        -10.81
+      ],
+      "exclusive_packets_in_this_bank": 9,
+      "cross_effect_packets": 0
+    },
+    {
+      "wave": "119283fa",
+      "channels": 1,
+      "samples": 36004,
+      "packets": 40,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -22.37,
+      "peak": 0.828495,
+      "envelope_dbfs": [
+        -20.82,
+        -18.65,
+        -19.76,
+        -21.62,
+        -32.64,
+        -25.18,
+        -47.7,
+        -30.49
+      ],
+      "exclusive_packets_in_this_bank": 40,
+      "cross_effect_packets": 0
+    },
+    {
+      "wave": "11970ee8",
+      "channels": 1,
+      "samples": 17547,
+      "packets": 21,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -19.31,
+      "peak": 0.997801,
+      "envelope_dbfs": [
+        -13.68,
+        -48.49,
+        -67.99,
+        -78.51
+      ],
+      "exclusive_packets_in_this_bank": 20,
+      "cross_effect_packets": 1
+    },
+    {
+      "wave": "11c95528",
+      "channels": 1,
+      "samples": 13045,
+      "packets": 16,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -11.92,
+      "peak": 0.86011,
+      "envelope_dbfs": [
+        -7.61,
+        -28.62,
+        -50.7
+      ],
+      "exclusive_packets_in_this_bank": 16,
+      "cross_effect_packets": 0
+    },
+    {
+      "wave": "11f5ba49",
+      "channels": 1,
+      "samples": 6132,
+      "packets": 9,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -11.93,
+      "peak": 0.94454,
+      "envelope_dbfs": [
+        -10.87
+      ],
+      "exclusive_packets_in_this_bank": 9,
+      "cross_effect_packets": 0
+    },
+    {
+      "wave": "1208718d",
+      "channels": 1,
+      "samples": 51554,
+      "packets": 56,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -15.78,
+      "peak": 0.87846,
+      "envelope_dbfs": [
+        -15.83,
+        -15.95,
+        -17.4,
+        -24.36,
+        -14.31,
+        -13.14,
+        -21.22,
+        -21.61,
+        -10.9,
+        -15.43,
+        -35.92
+      ],
+      "exclusive_packets_in_this_bank": 56,
+      "cross_effect_packets": 0
+    },
+    {
+      "wave": "122787cd",
+      "channels": 1,
+      "samples": 11828,
+      "packets": 15,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -16.44,
+      "peak": 0.789209,
+      "envelope_dbfs": [
+        -12.54,
+        -35.25
+      ],
+      "exclusive_packets_in_this_bank": 15,
+      "cross_effect_packets": 0
+    },
+    {
+      "wave": "127e7b3d",
+      "channels": 1,
+      "samples": 5350,
+      "packets": 8,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -13.22,
+      "peak": 0.901428,
+      "envelope_dbfs": [
+        -12.75
+      ],
+      "exclusive_packets_in_this_bank": 8,
+      "cross_effect_packets": 0
+    },
+    {
+      "wave": "13a70e52",
+      "channels": 1,
+      "samples": 15304,
+      "packets": 18,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -13.44,
+      "peak": 0.961178,
+      "envelope_dbfs": [
+        -8.51,
+        -24.93,
+        -62.28
+      ],
+      "exclusive_packets_in_this_bank": 18,
+      "cross_effect_packets": 0
+    },
+    {
+      "wave": "13ec5969",
+      "channels": 1,
+      "samples": 52518,
+      "packets": 57,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -16.88,
+      "peak": 0.872904,
+      "envelope_dbfs": [
+        -15.52,
+        -15.43,
+        -16.42,
+        -19.33,
+        -19.34,
+        -18.61,
+        -15.8,
+        -18.21,
+        -15.61,
+        -16.56,
+        -17.5
+      ],
+      "exclusive_packets_in_this_bank": 57,
+      "cross_effect_packets": 0
+    },
+    {
+      "wave": "146e9088",
+      "channels": 1,
+      "samples": 9695,
+      "packets": 13,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -17.4,
+      "peak": 0.839031,
+      "envelope_dbfs": [
+        -14.35,
+        -46.81
+      ],
+      "exclusive_packets_in_this_bank": 13,
+      "cross_effect_packets": 0
+    },
+    {
+      "wave": "148878e4",
+      "channels": 1,
+      "samples": 4125,
+      "packets": 7,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -11.07,
+      "peak": 0.91952,
+      "envelope_dbfs": [
+        -11.07
+      ],
+      "exclusive_packets_in_this_bank": 7,
+      "cross_effect_packets": 0
+    },
+    {
+      "wave": "15231067",
+      "channels": 1,
+      "samples": 10248,
+      "packets": 13,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -13.24,
+      "peak": 0.920861,
+      "envelope_dbfs": [
+        -9.95,
+        -41.26
+      ],
+      "exclusive_packets_in_this_bank": 13,
+      "cross_effect_packets": 0
+    },
+    {
+      "wave": "159a4eb2",
+      "channels": 1,
+      "samples": 10371,
+      "packets": 13,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -16.64,
+      "peak": 0.799621,
+      "envelope_dbfs": [
+        -13.31,
+        -38.26
+      ],
+      "exclusive_packets_in_this_bank": 13,
+      "cross_effect_packets": 0
+    },
+    {
+      "wave": "159e9cd3",
+      "channels": 1,
+      "samples": 16208,
+      "packets": 19,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -17.8,
+      "peak": 0.828727,
+      "envelope_dbfs": [
+        -12.51,
+        -46.34,
+        -81.83
+      ],
+      "exclusive_packets_in_this_bank": 18,
+      "cross_effect_packets": 1
+    },
+    {
+      "wave": "15b9b967",
+      "channels": 1,
+      "samples": 9456,
+      "packets": 12,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -10.43,
+      "peak": 1.003042,
+      "envelope_dbfs": [
+        -9.37,
+        -11.9
+      ],
+      "exclusive_packets_in_this_bank": 12,
+      "cross_effect_packets": 0
+    },
+    {
+      "wave": "15fcbbdd",
+      "channels": 1,
+      "samples": 6942,
+      "packets": 10,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -12.53,
+      "peak": 0.933842,
+      "envelope_dbfs": [
+        -10.92
+      ],
+      "exclusive_packets_in_this_bank": 10,
+      "cross_effect_packets": 0
+    },
+    {
+      "wave": "163600ae",
+      "channels": 1,
+      "samples": 7265,
+      "packets": 10,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -17.76,
+      "peak": 0.808526,
+      "envelope_dbfs": [
+        -15.96,
+        -46.04
+      ],
+      "exclusive_packets_in_this_bank": 10,
+      "cross_effect_packets": 0
+    },
+    {
+      "wave": "16c581d3",
+      "channels": 1,
+      "samples": 9074,
+      "packets": 12,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -17.64,
+      "peak": 0.780689,
+      "envelope_dbfs": [
+        -14.88,
+        -41.79
+      ],
+      "exclusive_packets_in_this_bank": 12,
+      "cross_effect_packets": 0
+    },
+    {
+      "wave": "16d394aa",
+      "channels": 1,
+      "samples": 13973,
+      "packets": 17,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -13.58,
+      "peak": 0.973971,
+      "envelope_dbfs": [
+        -9.08,
+        -23.84,
+        -62.19
+      ],
+      "exclusive_packets_in_this_bank": 17,
+      "cross_effect_packets": 0
+    },
+    {
+      "wave": "17178473",
+      "channels": 1,
+      "samples": 3970,
+      "packets": 7,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -14.55,
+      "peak": 0.850778,
+      "envelope_dbfs": [
+        -14.55
+      ],
+      "exclusive_packets_in_this_bank": 7,
+      "cross_effect_packets": 0
+    },
+    {
+      "wave": "17d55076",
+      "channels": 1,
+      "samples": 27425,
+      "packets": 31,
+      "max_packet_bytes": 80,
+      "rms_dbfs": -26.31,
+      "peak": 0.736562,
+      "envelope_dbfs": [
+        -200.0,
+        -18.81,
+        -36.87,
+        -91.6,
+        -112.35,
+        -113.1
+      ],
+      "exclusive_packets_in_this_bank": 24,
+      "cross_effect_packets": 7
+    },
+    {
+      "wave": "18331c25",
+      "channels": 1,
+      "samples": 16155,
+      "packets": 19,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -19.3,
+      "peak": 0.861655,
+      "envelope_dbfs": [
+        -14.04,
+        -44.55,
+        -68.45
+      ],
+      "exclusive_packets_in_this_bank": 19,
+      "cross_effect_packets": 0
+    },
+    {
+      "wave": "187a44d5",
+      "channels": 1,
+      "samples": 83607,
+      "packets": 90,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -12.65,
+      "peak": 0.819621,
+      "envelope_dbfs": [
+        -12.71,
+        -13.3,
+        -13.83,
+        -13.97,
+        -13.06,
+        -12.85,
+        -12.56,
+        -13.45,
+        -13.08,
+        -12.75,
+        -13.59,
+        -11.6,
+        -12.03,
+        -11.79,
+        -12.22,
+        -11.64,
+        -12.45
+      ],
+      "exclusive_packets_in_this_bank": 90,
+      "cross_effect_packets": 0
+    },
+    {
+      "wave": "18c29502",
+      "channels": 1,
+      "samples": 11617,
+      "packets": 15,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -17.03,
+      "peak": 0.774802,
+      "envelope_dbfs": [
+        -13.21,
+        -36.42
+      ],
+      "exclusive_packets_in_this_bank": 15,
+      "cross_effect_packets": 0
+    },
+    {
+      "wave": "1a0b5e7a",
+      "channels": 1,
+      "samples": 9754,
+      "packets": 13,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -9.65,
+      "peak": 1.030725,
+      "envelope_dbfs": [
+        -7.05,
+        -16.38
+      ],
+      "exclusive_packets_in_this_bank": 13,
+      "cross_effect_packets": 0
+    },
+    {
+      "wave": "1a46046d",
+      "channels": 1,
+      "samples": 5515,
+      "packets": 8,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -11.69,
+      "peak": 1.004906,
+      "envelope_dbfs": [
+        -11.08
+      ],
+      "exclusive_packets_in_this_bank": 8,
+      "cross_effect_packets": 0
+    },
+    {
+      "wave": "1a605ae8",
+      "channels": 1,
+      "samples": 10952,
+      "packets": 14,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -12.94,
+      "peak": 0.880749,
+      "envelope_dbfs": [
+        -9.36,
+        -40.35
+      ],
+      "exclusive_packets_in_this_bank": 13,
+      "cross_effect_packets": 1
+    },
+    {
+      "wave": "1a6f6670",
+      "channels": 1,
+      "samples": 51446,
+      "packets": 56,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -17.11,
+      "peak": 0.943077,
+      "envelope_dbfs": [
+        -16.65,
+        -14.85,
+        -14.14,
+        -19.64,
+        -17.3,
+        -18.1,
+        -14.11,
+        -18.02,
+        -21.27,
+        -22.29,
+        -24.2
+      ],
+      "exclusive_packets_in_this_bank": 56,
+      "cross_effect_packets": 0
+    },
+    {
+      "wave": "1a8b8965",
+      "channels": 1,
+      "samples": 9599,
+      "packets": 12,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -15.7,
+      "peak": 0.83713,
+      "envelope_dbfs": [
+        -12.73,
+        -33.98
+      ],
+      "exclusive_packets_in_this_bank": 12,
+      "cross_effect_packets": 0
+    },
+    {
+      "wave": "1a8dcfc2",
+      "channels": 1,
+      "samples": 4839,
+      "packets": 8,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -8.08,
+      "peak": 0.960727,
+      "envelope_dbfs": [
+        -8.04
+      ],
+      "exclusive_packets_in_this_bank": 8,
+      "cross_effect_packets": 0
+    },
+    {
+      "wave": "1b46cad4",
+      "channels": 1,
+      "samples": 8591,
+      "packets": 11,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -17.07,
+      "peak": 0.81306,
+      "envelope_dbfs": [
+        -14.59,
+        -33.19
+      ],
+      "exclusive_packets_in_this_bank": 11,
+      "cross_effect_packets": 0
+    },
+    {
+      "wave": "1b5ae118",
+      "channels": 1,
+      "samples": 11295,
+      "packets": 14,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -9.74,
+      "peak": 1.028917,
+      "envelope_dbfs": [
+        -7.96,
+        -10.65
+      ],
+      "exclusive_packets_in_this_bank": 14,
+      "cross_effect_packets": 0
+    },
+    {
+      "wave": "1bc9634c",
+      "channels": 1,
+      "samples": 17901,
+      "packets": 21,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -19.45,
+      "peak": 0.945351,
+      "envelope_dbfs": [
+        -13.74,
+        -42.77,
+        -65.31,
+        -76.43
+      ],
+      "exclusive_packets_in_this_bank": 19,
+      "cross_effect_packets": 2
+    },
+    {
+      "wave": "1bcc1862",
+      "channels": 1,
+      "samples": 15519,
+      "packets": 19,
+      "max_packet_bytes": 80,
+      "rms_dbfs": -22.71,
+      "peak": 0.734031,
+      "envelope_dbfs": [
+        -200.0,
+        -18.35,
+        -25.7
+      ],
+      "exclusive_packets_in_this_bank": 10,
+      "cross_effect_packets": 9
+    },
+    {
+      "wave": "1cc4942c",
+      "channels": 1,
+      "samples": 6038,
+      "packets": 9,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -9.09,
+      "peak": 0.919428,
+      "envelope_dbfs": [
+        -8.15
+      ],
+      "exclusive_packets_in_this_bank": 9,
+      "cross_effect_packets": 0
+    },
+    {
+      "wave": "1d2ac855",
+      "channels": 1,
+      "samples": 9234,
+      "packets": 12,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -11.25,
+      "peak": 0.921167,
+      "envelope_dbfs": [
+        -10.26,
+        -12.65
+      ],
+      "exclusive_packets_in_this_bank": 12,
+      "cross_effect_packets": 0
+    },
+    {
+      "wave": "1d74ee22",
+      "channels": 1,
+      "samples": 32938,
+      "packets": 37,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -25.57,
+      "peak": 0.910573,
+      "envelope_dbfs": [
+        -17.22,
+        -46.14,
+        -53.27,
+        -71.74,
+        -82.76,
+        -96.99,
+        -112.67
+      ],
+      "exclusive_packets_in_this_bank": 34,
+      "cross_effect_packets": 3
+    },
+    {
+      "wave": "1ee624d0",
+      "channels": 1,
+      "samples": 15701,
+      "packets": 19,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -13.48,
+      "peak": 0.948404,
+      "envelope_dbfs": [
+        -8.43,
+        -24.91,
+        -54.31
+      ],
+      "exclusive_packets_in_this_bank": 19,
+      "cross_effect_packets": 0
+    },
+    {
+      "wave": "1f292296",
+      "channels": 1,
+      "samples": 167475,
+      "packets": 177,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -21.82,
+      "peak": 0.792247,
+      "envelope_dbfs": [
+        -17.43,
+        -22.44,
+        -25.2,
+        -32.41,
+        -19.99,
+        -22.51,
+        -25.5,
+        -24.64,
+        -29.21,
+        -22.74,
+        -23.63,
+        -26.62,
+        -17.3,
+        -23.96,
+        -29.93,
+        -17.89,
+        -23.3,
+        -28.85,
+        -24.52,
+        -16.3,
+        -22.66,
+        -25.36,
+        -20.55,
+        -19.78,
+        -21.91,
+        -32.93,
+        -22.71,
+        -19.53,
+        -20.44,
+        -21.03,
+        -31.57,
+        -17.59,
+        -30.91,
+        -23.05,
+        -26.22
+      ],
+      "exclusive_packets_in_this_bank": 176,
+      "cross_effect_packets": 1
+    },
+    {
+      "wave": "1f2b3192",
+      "channels": 1,
+      "samples": 24684,
+      "packets": 28,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -14.49,
+      "peak": 0.857453,
+      "envelope_dbfs": [
+        -9.77,
+        -11.76,
+        -20.41,
+        -28.18,
+        -51.44
+      ],
+      "exclusive_packets_in_this_bank": 28,
+      "cross_effect_packets": 0
+    },
+    {
+      "wave": "1f58622e",
+      "channels": 1,
+      "samples": 13015,
+      "packets": 16,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -17.87,
+      "peak": 0.806719,
+      "envelope_dbfs": [
+        -13.59,
+        -32.96,
+        -48.94
+      ],
+      "exclusive_packets_in_this_bank": 16,
+      "cross_effect_packets": 0
+    },
+    {
+      "wave": "1f5eaa77",
+      "channels": 1,
+      "samples": 16118,
+      "packets": 19,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -18.8,
+      "peak": 0.878506,
+      "envelope_dbfs": [
+        -13.54,
+        -49.48,
+        -66.2
+      ],
+      "exclusive_packets_in_this_bank": 19,
+      "cross_effect_packets": 0
+    },
+    {
+      "wave": "1f8726ba",
+      "channels": 1,
+      "samples": 9647,
+      "packets": 13,
+      "max_packet_bytes": 160,
+      "rms_dbfs": -17.37,
+      "peak": 0.83961,
+      "envelope_dbfs": [
+        -14.34,
+        -43.66
+      ],
+      "exclusive_packets_in_this_bank": 13,
+      "cross_effect_packets": 0
+    }
+  ]
+}
