@@ -13,6 +13,7 @@ def language(get_ui_language=None):
 
 LANG=language()
 PAIRS={
+'1 - Instalar / Atualizar\n2 - Desinstalar\n3 - Alterar pasta VISE\n4 - Verificar extracao de audio\n0 - Sair':'1 - Install / Update\n2 - Uninstall\n3 - Change VISE folder\n4 - Check audio extraction\n0 - Exit',
 'Extraia do audio.rpf original com OpenRage, se necessario:':'Extract from the original audio.rpf using OpenRage, if needed:',
 'Preparando a configuracao HQ a partir dos arquivos locais do jogo...':'Preparing the HQ configuration from local game files...',
 'Caminho inesperado: ':'Unexpected path: ',
@@ -44,6 +45,7 @@ PAIRS={
 'Backup antigo preservado no local:':'Previous backup preserved in place:',
 'Arquivo modificado externamente: ':'File modified externally: ',
 'Preparando componentes...':'Preparing components...',
+'Preparando componentes... (Pode levar alguns minutos. Aguarde.)':'Preparing components... (This may take a few minutes. Please wait.)',
 'Pacote de plugins invalido ou incompleto.':'Invalid or incomplete plugin package.',
 'Instalado e verificado. Perfil:':'Installed and verified. Profile:',
 '| pastas antigas arquivadas:':'| previous backup folders archived:',
@@ -102,3 +104,4 @@ def yes(s):
     return s.strip().lower() in ('s','sim','y','yes')
 def profile_help():
     return tr('Pressione Ctrl+B durante o jogo para alternar o perfil quando desejar. O aviso do VISE mostra o perfil ativo.')
+
