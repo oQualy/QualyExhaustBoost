@@ -3,7 +3,7 @@ setlocal
 title Qualy Exhaust Boost 1.0
 cd /d "%~dp0"
 if exist "%~dp0Data\Runtime\python.exe" (
-  "%~dp0Data\Runtime\python.exe" "%~dp0Data\installer.py"
+  "%~dp0Data\Runtime\python.exe" "%~dp0Data\installer.py" %*
   goto end
 )
 if exist "%~dp0Data\Prebuilt" (
@@ -12,12 +12,12 @@ if exist "%~dp0Data\Prebuilt" (
 )
 where py >nul 2>&1
 if not errorlevel 1 (
-  py -3 "%~dp0Data\installer.py"
+  py -3 "%~dp0Data\installer.py" %*
   goto end
 )
 where python >nul 2>&1
 if not errorlevel 1 (
-  python "%~dp0Data\installer.py"
+  python "%~dp0Data\installer.py" %*
   goto end
 )
 set "QUALY_LANG=en"
@@ -29,3 +29,4 @@ if /i "%QUALY_LANG%"=="pt-BR" (
 )
 :end
 pause
+
