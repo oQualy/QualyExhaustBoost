@@ -13,6 +13,8 @@ def language(get_ui_language=None):
 
 LANG=language()
 PAIRS={
+'QualyInteriorAudioFix desconhecido; preservado.':'Unknown QualyInteriorAudioFix; preserved.',
+'Correcao de audio em primeira pessoa: automatica.':'First-person audio correction: automatic.', 
 '1 - Instalar / Atualizar\n2 - Desinstalar\n3 - Alterar pasta VISE\n4 - Verificar extracao de audio\n0 - Sair':'1 - Install / Update\n2 - Uninstall\n3 - Change VISE folder\n4 - Check audio extraction\n0 - Exit',
 'Extraia do audio.rpf original com OpenRage, se necessario:':'Extract from the original audio.rpf using OpenRage, if needed:',
 'Preparando a configuracao HQ a partir dos arquivos locais do jogo...':'Preparing the HQ configuration from local game files...',
