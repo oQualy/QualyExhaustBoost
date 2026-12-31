@@ -21,7 +21,11 @@ MARK=b'QUALY_UNIFIED_RENDER_V1'
 DSP_MARK=b'QualyExhaustBoost 1.0:'
 POP_MARK=b'entity snapshot v15 verified workshop continuity'
 CATALOGS={core.PAIR:b'QUALY_XMA_PAIRS_V1',core.GRAIN:b'QUALY_GRANULAR_V1',core.BIKE:b'QUALY_BIKE_V1',core.SUPER:b'QUALY_SUPER_V1',core.BODY:b'QUALY_BODY_V1',core.BUS:b'QUALY_BUS_V1',core.ROAD:b'QUALY_ROAD_V1',core.POP:b'QUALY_POP_V1',core.TURBO:b'QUALY_TURBO_V1'}
-FILES={HQ,NT,core.REL,core.DSP,core.DSP_INI,core.PLUGIN,core.INI,*CATALOGS}
+INTERIOR='plugins/QualyInteriorAudioFix.asi'
+INTERIOR_SHA='962d9bfc63a2fbc51a6bb312d181db10e53ac6c030ef6a949219e0e6cf5b622a'
+INTERIOR_AB_SHA='b6ebc8c2920b67970e69c520dd1e015b450f3fcafa9b62532161f6c793b4e2c2'
+LEGACY_FILES={HQ,NT,core.REL,core.DSP,core.DSP_INI,core.PLUGIN,core.INI,*CATALOGS}
+FILES=LEGACY_FILES|{INTERIOR}
 CONFIGS={core.INI,core.DSP_INI}
 PROFILE={3:'CUTE',5:'SPORT',8:'FULL POWER'}
 LEGACY=('HQFix','HQNames','RC31Quality','LiveTuning','PopTuning','ClarityEQ')
@@ -33,8 +37,8 @@ def checked_path(root,k):
     if not p.resolve().is_relative_to(root.resolve()) or p.is_symlink():
         raise ValueError(tr('Caminho redirecionado: ')+k)
     return p
-def snapshot(root):
-    return {k:get(checked_path(root,k)) for k in sorted(FILES)}
+def snapshot(root,keys=FILES):
+    return {k:get(checked_path(root,k)) for k in sorted(keys)}
 def write(p,b):
     if b is None:
         if p.is_file():p.unlink()
@@ -57,8 +61,8 @@ def closed():
     processes={r[0].lower() for r in csv.reader(out.splitlines()) if r}
     if processes&{'darner.exe','game_scarlett_master.exe','gta6.exe'}:
         raise ValueError(tr('Feche o GTA VI e o launcher.'))
-def validate_snapshot(d):
-    if set(d)!=FILES:raise ValueError(tr('Manifesto invalido.'))
+def validate_snapshot(d,keys=FILES):
+    if set(d)!=keys:raise ValueError(tr('Manifesto invalido.'))
     if any(v is not None and (not isinstance(v,str) or len(v)!=64 or any(c not in '0123456789abcdef' for c in v)) for v in d.values()):
         raise ValueError(tr('Hash invalido.'))
 def save_blobs(b,values):
@@ -70,8 +74,8 @@ def save_blobs(b,values):
             if not p.is_file():write(p,v)
             if sha(get(p))!=h:raise ValueError(tr('Backup corrompido: ')+k)
     return result
-def load_blobs(b,values):
-    validate_snapshot(values)
+def load_blobs(b,values,keys=FILES):
+    validate_snapshot(values,keys)
     out={}
     for k,h in values.items():
         data=get(b/'blobs'/h) if h is not None else None
@@ -79,23 +83,35 @@ def load_blobs(b,values):
         out[k]=data
     return out
 def hashes(data):return {k:sha(v) for k,v in data.items()}
-def read_state(b):
+def read_state(b,root):
     p=b/'state.json'
     if not p.is_file():return None
     st=json.loads(p.read_text())
-    if st.get('format')!=1:raise ValueError(tr('Backup de formato desconhecido.'))
-    for k in ('original','installed','initial'):validate_snapshot(st[k])
+    fields=('original','installed','initial')
+    if st.get('format')==1:
+        for k in fields:validate_snapshot(st[k],LEGACY_FILES)
+        # A v1.1 installation never owned the standalone interior plugin.
+        # Save any existing copy as the baseline; preserve it on uninstall.
+        previous=get(checked_path(root,INTERIOR))
+        prior=save_blobs(b,{INTERIOR:previous})[INTERIOR]
+        for k in fields:st[k][INTERIOR]=prior
+        st['format']=2
+    elif st.get('format')!=2:
+        raise ValueError(tr('Backup de formato desconhecido.'))
+    for k in fields:validate_snapshot(st[k])
     return st
 def restore_transaction(root,b):
     f=b/'pending.json'
     if not f.is_file():return
     j=json.loads(f.read_text())
-    before=load_blobs(b,j['before']);after=load_blobs(b,j['after'])
+    keys=set(j['before'])
+    if keys not in (LEGACY_FILES,FILES):raise ValueError(tr('Manifesto invalido.'))
+    before=load_blobs(b,j['before'],keys);after=load_blobs(b,j['after'],keys)
     # Every file must match one side of the transaction, never overwrite external changes.
-    current=snapshot(root)
-    for k in FILES:
+    current=snapshot(root,keys)
+    for k in keys:
         if current[k] not in (before[k],after[k]):raise ValueError(tr('Alteracao externa durante transacao: ')+k)
-    for k in sorted(FILES):
+    for k in sorted(keys):
         if current[k]!=before[k]:write(checked_path(root,k),before[k])
     if j['old_state'] is None:
         p=b/'state.json'
@@ -104,12 +120,12 @@ def restore_transaction(root,b):
     f.unlink()
 def commit(root,b,before,after,newstate):
     if snapshot(root)!=before:raise ValueError(tr('Arquivos mudaram durante a preparacao. Nada instalado.'))
-    old=read_state(b)
+    old=read_state(b,root)
     journal={'before':save_blobs(b,before),'after':save_blobs(b,after),'old_state':old}
     jsonwrite(b/'pending.json',journal)
     try:
         # REL/nametable first, then catalogs/configuration, plugins last.
-        order=sorted(FILES,key=lambda k:(k in (core.DSP,core.PLUGIN),k==HQ,k))
+        order=sorted(FILES,key=lambda k:(k in (core.DSP,core.PLUGIN,INTERIOR),k==HQ,k))
         for k in order:
             if before[k]!=after[k]:write(checked_path(root,k),after[k])
         if snapshot(root)!=after:raise ValueError(tr('Verificacao final falhou.'))
@@ -154,8 +170,16 @@ def prepare_hq(root,before,inputs):
     r,n=hq_patch.patch(inputs[Path(HQ).name],inputs[Path(NT).name])
     if sha(r)!=HQ_SHA or sha(n)!=NT_SHA:raise ValueError(tr('Pacote HQ corrompido.'))
     return {HQ:r,NT:n}
+def load_interior(previous):
+    if previous is not None and sha(previous) not in (INTERIOR_SHA,INTERIOR_AB_SHA):
+        raise ValueError(tr('QualyInteriorAudioFix desconhecido; preservado.'))
+    data=(HERE/'InteriorFix/QualyInteriorAudioFix.asi').read_bytes()
+    if sha(data)!=INTERIOR_SHA:
+        raise ValueError(tr('Pacote de plugins invalido ou incompleto.'))
+    return data
 def prepare(root,before,gain,m):
     require_safe(before,m)
+    interior=load_interior(before[INTERIOR])
     stale=root/'mods/audio/config/audioconfig_common.dat26.rel'
     if stale.is_file():raise ValueError(tr('Existe outro override DAT26 (audioconfig_common.dat26.rel); preservado.'))
     # Never silently combine separate boost/mod variants.
@@ -202,6 +226,7 @@ def prepare(root,before,gain,m):
     if not known_dsp(dsp) or MARK not in dsp or b'HQ_LIFETIME_V1' not in dsp or b'QUALY_CLARITY_EQ_V1' not in dsp:
         raise ValueError(tr('Build DSP nao corresponde a rota unificada.'))
     result[core.DSP]=dsp
+    result[INTERIOR]=interior
     require_safe(result,m)
     return result
 def legacy_manifest(root):
@@ -218,6 +243,7 @@ def uninstall_baseline(root,before,m):
     # predecessor where available. All pre-upgrade bytes remain archived.
     if not known_dsp(before[core.DSP]):return dict(before)
     result={k:None for k in FILES}
+    result[INTERIOR]=before[INTERIOR]
     p,manifest=legacy_manifest(root)
     if manifest:
         for k,e in manifest.items():
@@ -250,7 +276,7 @@ def archive_legacy(root,b):
 def install(root,gain):
     b=backup(root);restore_transaction(root,b)
     m=json.loads((core.HERE/'manifest.json').read_text())
-    before=snapshot(root);state=read_state(b)
+    before=snapshot(root);state=read_state(b,root)
     if state:
         load_blobs(b,state['original']);load_blobs(b,state['initial'])
         for k in FILES-CONFIGS:
@@ -261,15 +287,16 @@ def install(root,gain):
     closed()
     orig=state['original'] if state else save_blobs(b,uninstall_baseline(root,before,m))
     initial=state['initial'] if state else save_blobs(b,before)
-    new={'format':1,'original':orig,'initial':initial,'installed':save_blobs(b,after)}
+    new={'format':2,'original':orig,'initial':initial,'installed':save_blobs(b,after)}
     commit(root,b,before,after,new)
     moved=archive_legacy(root,b)
     print(tr('Instalado e verificado. Perfil:'),PROFILE[gain])
     print('Ctrl+B: CUTE / SPORT / FULL POWER / OFF')
     print(profile_help())
+    print(tr('Correcao de audio em primeira pessoa: automatica.'))
     print('Backups:',b,tr('| pastas antigas arquivadas:'),moved)
 def uninstall(root,rollback=False):
-    b=backup(root);restore_transaction(root,b);st=read_state(b)
+    b=backup(root);restore_transaction(root,b);st=read_state(b,root)
     if not st:raise ValueError(tr('Nenhuma instalacao gerenciada por este instalador.'))
     before=snapshot(root)
     for k in FILES-CONFIGS:
@@ -289,22 +316,20 @@ def check_audio(root):
 def main():
     root=core.detected_root()
     while True:
-        print('\n========================================\n        QUALY EXHAUST BOOST 1.1\n========================================')
+        print('\n========================================\n        QUALY EXHAUST BOOST 1.2\n========================================')
         if root:print('VISE:',root)
         print(profile_help())
         print('CUTE / SPORT / FULL POWER / OFF')
-        print(tr('1 - Instalar / Atualizar\n2 - Desinstalar\n3 - Alterar pasta VISE\n4 - Verificar extracao de audio\n0 - Sair'))
+        print(tr('1 - Instalar / Atualizar\n2 - Desinstalar\n3 - Alterar pasta VISE\n0 - Sair'))
         try:
             op=input(tr('Opcao [1]: ')).strip() or '1'
             if op=='0':return
-            if op not in ('1','2','3','4'):continue
+            if op not in ('1','2','3'):continue
             if op=='3' or root is None:
                 chosen=core.choose_root(root)
                 if not chosen:continue
                 root=chosen
                 if op=='3':continue
-            if op=='4':
-                closed();check_audio(root);continue
             if op=='1':
                 print(tr('1 - CUTE\n2 - SPORT (recomendado)\n3 - FULL POWER\n0 - Voltar'))
                 pr=input(tr('Perfil [2]: ')).strip() or '2'
