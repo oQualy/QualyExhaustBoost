@@ -1,6 +1,6 @@
 # QualyExhaustBoost
 
-**1.2 — First-Person Audio Fix | GTA VI exhaust audio and visual effects mod compatible with VISE. Requires VISE for the exhaust boost.**
+**1.2 | GTA VI exhaust audio and visual effects mod compatible with VISE. Requires VISE for the exhaust boost.**
 
 QualyExhaustBoost enhances the original vehicle exhaust sounds without replacing them with external recordings. It adds a more aggressive exhaust character to vehicles with sport exhaust upgrades while retaining their individual sound. The bundled first-person correction is independent of exhaust boost profiles.
 
@@ -35,7 +35,7 @@ Press **Ctrl+B** to cycle **CUTE → SPORT → FULL POWER → OFF** without rest
 
 Requires a working VISE installation. The release ZIP includes the Windows x64 Python runtime and precompiled plugins; no separate Python or Visual Studio C++ Build Tools installation is needed. Download the release ZIP, not the GitHub-generated source archive, for installation. Building from source may require Python and C++ Build Tools. The installer uses original local game audio data; no original game audio assets are bundled. The bundled OpenRage CLI extracts and verifies the supported audio configuration automatically when needed; no separate OpenRage installation is required.
 
-## Version 1.2 — First-Person Audio Fix
+## Version 1.2 — What's new
 
 - Includes the automatic QualyInteriorAudioFix v1.0 plugin.
 - Removes the audio-extraction verification menu option; automatic extraction remains unchanged.
