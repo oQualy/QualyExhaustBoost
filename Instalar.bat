@@ -1,6 +1,6 @@
 @echo off
 setlocal
-title Qualy Exhaust Boost 1.1
+title Qualy Exhaust Boost 1.2
 cd /d "%~dp0"
 if exist "%~dp0Data\Runtime\python.exe" (
   "%~dp0Data\Runtime\python.exe" "%~dp0Data\installer.py" %*
