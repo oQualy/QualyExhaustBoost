@@ -1,17 +1,18 @@
-QUALY EXHAUST BOOST 1.1 - INSTALLER FIX
+QUALY EXHAUST BOOST 1.2 - FIRST-PERSON AUDIO FIX
 
 Execute Instalar.bat com o jogo e launcher fechados.
-Requer Windows x64 e VISE. Python e plugins pre-compilados incluidos; nao precisa instalar Python nem Visual Studio Build Tools.
+Windows x64 e VISE. Python e plugins pre-compilados incluidos.
 Ctrl+B: CUTE / SPORT / FULL POWER / OFF.
-Opcao 4 verifica a extracao automatica sem instalar ou remover arquivos.
-Usa somente os dados locais do jogo. A extracao de arquivos originais do audio.rpf e automatica, usando o extrator incluido. Nao precisa instalar OpenRage.
+Correcao de audio em primeira pessoa: automatica, independente dos perfis.
+Extracao dos arquivos de audio locais continua automatica.
+Para adicionar apenas a correcao em uma instalacao 1.1, copie o ASI de
+Data/InteriorFix para native/plugins. Use o instalador 1.2 para atualizacao gerenciada.
+Nao instale copias duplicadas ou renomeadas do corretor.
 
 Run Instalar.bat with the game and launcher closed.
-Requires Windows x64 and VISE. Bundled Python and prebuilt plugins; no separate Python or Visual Studio installation.
-Ctrl+B cycles profiles. Option 4 checks automatic extraction without installing or removing files. The included extractor reads original configuration from your local audio.rpf automatically; no separate OpenRage installation.
-Tested gameplay target: GTA VI 1.0.2.1 / Darner + VISE.
-Source and third-party licenses are included.
-
-Plugins: binarios da instalacao aprovada pelo autor, preservados byte a byte.
-Plugins: binaries from the author's gameplay-tested installation, preserved byte for byte.
-
+Windows x64 and VISE required. Includes Python and prebuilt plugins.
+Ctrl+B cycles profiles. First-person audio correction is automatic.
+Local audio extraction remains automatic.
+Original boost binaries unchanged. Automatic standalone fix tested in gameplay;
+v1.2 installer completed successfully. Full integrated gameplay test not reported.
+See README.md and Data/InteriorFix/README.md for details.
