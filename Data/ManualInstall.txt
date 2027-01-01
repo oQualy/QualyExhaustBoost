@@ -1,0 +1,35 @@
+QUALY EXHAUST BOOST 1.3 - MANUAL INSTALLATION / INSTALACAO MANUAL
+
+ENGLISH
+The Files directory contains the locally prepared mod payload, using your
+own original game archive. Do not redistribute the generated local files.
+1. Close the game and launcher.
+2. If you already have an installer-managed Qualy installation, uninstall it
+   with the original installer before switching to manual installation.
+3. Back up every existing file listed in manifest.json at your chosen target.
+   Record files that do not yet exist. Do not overwrite unrelated audio mods.
+4. Copy the CONTENTS of Files into the folder containing vise_core.dll and
+   ViceHook.dll (or the corresponding folders in your custom mod setup).
+   Preserve relative paths under plugins and mods. Do not replace audio.rpf.
+5. To undo, remove only newly added files listed in manifest.json and restore
+   the backed-up files. Do not delete whole shared plugins or mods folders.
+The automatic installer does not manage or track manual copies.
+Ctrl+B cycles profiles; first-person audio correction is automatic.
+Do not run a separate instance of the same first-person correction.
+
+PORTUGUES (BRASIL)
+A pasta Files contem os componentes preparados localmente a partir do
+arquivo original do seu jogo. Nao redistribua os arquivos locais gerados.
+1. Feche o jogo e o launcher.
+2. Se ja houver instalacao gerenciada do Qualy, desinstale pelo instalador
+   original antes de mudar para instalacao manual.
+3. Faca backup de cada arquivo existente listado em manifest.json no destino.
+   Anote os que ainda nao existem. Nao sobrescreva outros mods de audio.
+4. Copie o CONTEUDO de Files para a pasta contendo vise_core.dll e
+   ViceHook.dll (ou para as pastas correspondentes do seu setup personalizado).
+   Preserve os caminhos em plugins e mods. Nao substitua audio.rpf.
+5. Para desfazer, remova apenas os arquivos novos listados em manifest.json
+   e restaure os backups. Nao exclua pastas plugins ou mods inteiras.
+O instalador automatico nao gerencia nem acompanha as copias manuais.
+Ctrl+B alterna os perfis; a correcao em primeira pessoa e automatica.
+Nao use outra copia da mesma correcao em primeira pessoa.

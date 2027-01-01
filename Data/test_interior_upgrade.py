@@ -6,6 +6,7 @@ import installer as i
 hq=b'fixture HQ';nt=b'fixture NT';rel=b'fixture neutral REL'
 i.HQ_SHA=i.sha(hq);i.NT_SHA=i.sha(nt);i.HQ_OLD={i.HQ_SHA};i.NT_OLD={i.NT_SHA}
 i.closed=lambda:None
+i.archive_paths.choose=lambda *args,**kwargs:Path("fixture/audio.rpf")
 i.audio_inputs.resolve=lambda *args,**kwargs:{Path(i.core.REL).name:rel}
 i.hq_patch.patch=lambda *args:(hq,nt)
 # Simulate original extraction with harmless data; retain real installer,
@@ -16,8 +17,8 @@ i.audio_inputs.resolve=resolve
 i.core.read_gain=lambda data,m:0
 i.core.patch_rel=lambda data,*args:data
 i.core.wave_only=lambda data,*args:data
-i.core.create_catalog=lambda r:{i.core.PAIR:b'QUALY_XMA_PAIRS_V1\n',i.core.GRAIN:b'QUALY_GRANULAR_V1\nfixture\n'}
-i.core.create_pop_catalog=lambda r:b'QUALY_POP_V1\n'
+i.core.create_catalog=lambda r,**kwargs:{i.core.PAIR:b'QUALY_XMA_PAIRS_V1\n',i.core.GRAIN:b'QUALY_GRANULAR_V1\nfixture\n'}
+i.core.create_pop_catalog=lambda r,**kwargs:b'QUALY_POP_V1\n'
 p=i.core.HERE/'manifest.json'
 # Stub fixture REL validation only; use actual prebuilt DSP and pops ASIs.
 orig_safe=i.require_safe

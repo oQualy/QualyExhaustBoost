@@ -1,18 +1,23 @@
-QUALY EXHAUST BOOST 1.2 - FIRST-PERSON AUDIO FIX
+QUALY EXHAUST BOOST 1.3 - INSTALLER COMPATIBILITY
 
 Execute Instalar.bat com o jogo e launcher fechados.
 Windows x64 e VISE. Python e plugins pre-compilados incluidos.
 Ctrl+B: CUTE / SPORT / FULL POWER / OFF.
 Correcao de audio em primeira pessoa: automatica, independente dos perfis.
-Extracao dos arquivos de audio locais continua automatica.
-Para adicionar apenas a correcao em uma instalacao 1.1, copie o ASI de
-Data/InteriorFix para native/plugins. Use o instalador 1.2 para atualizacao gerenciada.
-Nao instale copias duplicadas ou renomeadas do corretor.
+Opcao 3: alterar pasta VISE.
+Opcao 4: alterar caminho do audio.rpf original, independente do VISE.
+Instalacao_Manual.bat: preparar arquivos locais (nao instala nada).
+Nao precisa mover o launcher. Leia as instrucoes da exportacao manual.
+Os tres plugins ASI permanecem identicos aos da v1.2.
 
 Run Instalar.bat with the game and launcher closed.
 Windows x64 and VISE required. Includes Python and prebuilt plugins.
 Ctrl+B cycles profiles. First-person audio correction is automatic.
-Local audio extraction remains automatic.
-Original boost binaries unchanged. Automatic standalone fix tested in gameplay;
-v1.2 installer completed successfully. Full integrated gameplay test not reported.
-See README.md and Data/InteriorFix/README.md for details.
+Option 3 changes the VISE folder.
+Option 4 changes the original audio.rpf path independently.
+Instalacao_Manual.bat prepares local files for manual installation (no changes to game).
+Read the manual export instructions; do not redistribute generated files.
+All three ASI binaries are unchanged from v1.2.
+Offline regression tests and Windows/Darner upgrade and manual export passed.
+Jaxe validation pending.
+See README.md for details.

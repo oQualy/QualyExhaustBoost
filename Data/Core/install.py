@@ -298,8 +298,8 @@ def archive_for(root):
  return next((p for p in (root/'audio.rpf',root.parent/'audio.rpf') if p.is_file()),None)
 def can_create_catalog(root):
  return not any((root/x).exists() for x in (DSP,PAIR,GRAIN)) and archive_for(root) is not None
-def create_catalog(root):
- archive=archive_for(root)
+def create_catalog(root,archive=None):
+ archive=archive if archive is not None else archive_for(root)
  if archive is None:return None
  print(tr('Preparing audio processing. The first scan may take a few minutes.'))
  try:
@@ -323,8 +323,8 @@ def create_catalog(root):
  except (OSError,ValueError,subprocess.CalledProcessError):pass
  print(tr('Audio processing data unavailable for this installation.'))
  return None
-def create_pop_catalog(root,turbo=False):
- archive=archive_for(root)
+def create_pop_catalog(root,turbo=False,archive=None):
+ archive=archive if archive is not None else archive_for(root)
  if archive is None:return None
  print(tr('Indexing turbo samples (one-time local scan)...') if turbo else tr('Indexing native pop samples (one-time local scan)...'))
  try:

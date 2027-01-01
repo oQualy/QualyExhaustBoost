@@ -7,6 +7,7 @@ import Core.install as core
 from ui import LANG, tr, yes, profile_help
 import hq_patch
 import audio_inputs
+import archive_paths
 from portable_plugins import load_plugins
 os.environ["QUALY_LANG"]=LANG
 
@@ -177,7 +178,7 @@ def load_interior(previous):
     if sha(data)!=INTERIOR_SHA:
         raise ValueError(tr('Pacote de plugins invalido ou incompleto.'))
     return data
-def prepare(root,before,gain,m):
+def prepare(root,before,gain,m,archive=None,remember_archive=True):
     require_safe(before,m)
     interior=load_interior(before[INTERIOR])
     stale=root/'mods/audio/config/audioconfig_common.dat26.rel'
@@ -191,7 +192,13 @@ def prepare(root,before,gain,m):
         names.extend((Path(HQ).name,Path(NT).name))
     if before[core.REL] is None or core.read_gain(before[core.REL],m)!=0:
         names.append(Path(core.REL).name)
-    inputs=audio_inputs.resolve(root,HERE,core.archive_for(root),
+    needs_archive=bool(names or not (before[core.PAIR] and before[core.GRAIN]) or before[core.POP] is None)
+    if needs_archive and archive is None:
+        archive=archive_paths.choose(root,HERE.parent)
+        if archive is None:raise ValueError(tr('Instalacao cancelada.'))
+    if archive is not None:
+        print('audio.rpf:',archive,flush=True)
+    inputs=audio_inputs.resolve(root,HERE,archive,
         {Path(k).name:before[k] for k in (HQ,NT,core.REL)},names)
     result.update(prepare_hq(root,before,inputs))
     if before[core.REL] is not None and core.read_gain(before[core.REL],m)==0:
@@ -202,11 +209,11 @@ def prepare(root,before,gain,m):
     if core.read_gain(result[core.REL],m)!=0:raise ValueError(tr('DAT166 precisa estar neutro.'))
     # Reuse the local approved catalogs if present, otherwise scan the local RPF.
     if not (before[core.PAIR] and before[core.GRAIN]):
-        more=core.create_catalog(root)
+        more=core.create_catalog(root,archive=archive)
         if not more:raise ValueError(tr('Nao foi possivel preparar os catalogos do audio.rpf.'))
         result.update(more)
     if result[core.POP] is None:
-        pop=core.create_pop_catalog(root)
+        pop=core.create_pop_catalog(root,archive=archive)
         if pop is not None:result[core.POP]=pop
     if result[core.TURBO] is None:result[core.TURBO]=b'QUALY_TURBO_V1\n'
     if before[core.DSP_INI] is not None and known_dsp(before[core.DSP]):
@@ -228,6 +235,8 @@ def prepare(root,before,gain,m):
     result[core.DSP]=dsp
     result[INTERIOR]=interior
     require_safe(result,m)
+    if remember_archive and archive is not None and needs_archive and archive_paths.candidate(archive):
+        archive_paths.remember(root,archive)
     return result
 def legacy_manifest(root):
     # Used only to find a verified pre-Qualy baseline, not to run old installers.
@@ -308,34 +317,79 @@ def uninstall(root,rollback=False):
     closed();commit(root,b,before,after,None)
     print(tr('Estado anterior restaurado.') if rollback else tr('Mod removido / arquivos anteriores restaurados.'))
     print(tr('Backups e configuracoes preservados em'),b)
+def export_manual(root,gain,output_parent=None,archive=None):
+    if archive is None:
+        archive=archive_paths.choose(root,HERE.parent)
+    if archive is None:return None
+    if output_parent is None:
+        default=Path.home()/'Downloads'
+        if not default.is_dir():default=Path.home()
+        raw=input(tr('Pasta de destino da exportacao (0 para voltar)')+f' [{default}]: ').strip().strip('"')
+        if raw=='0':return None
+        output_parent=Path(raw).expanduser() if raw else default
+    output_parent=output_parent.resolve()
+    if not output_parent.is_dir():raise ValueError(tr('Pasta de destino inexistente.'))
+    if output_parent.is_relative_to(root.resolve()) or output_parent.is_relative_to(archive.parent.resolve()):
+        raise ValueError(tr('Escolha uma pasta fora do jogo e do VISE.'))
+    m=json.loads((core.HERE/'manifest.json').read_text())
+    print(tr('Preparando componentes... (Pode levar alguns minutos. Aguarde.)'),flush=True)
+    with tempfile.TemporaryDirectory(prefix='qualy-manual-') as td:
+        clean=Path(td)
+        after=prepare(clean,{k:None for k in FILES},gain,m,archive=archive,remember_archive=False)
+    files={k:v for k,v in after.items() if v is not None}
+    closed()
+    out=Path(tempfile.mkdtemp(prefix='QualyExhaustBoost_v1.3_Manual_',dir=output_parent))
+    try:
+        for k,data in files.items():
+            write(out/'Files'/k,data)
+        jsonwrite(out/'manifest.json',{'version':'1.3','profile':PROFILE[gain],'files':hashes(files)})
+        write(out/'README.txt',(HERE/'ManualInstall.txt').read_bytes())
+    except BaseException:
+        shutil.rmtree(out)
+        raise
+    archive_paths.remember(root,archive)
+    print(tr('Arquivos preparados. Nenhum arquivo do jogo ou VISE foi alterado:'),out)
+    return out
+
 def check_audio(root):
-    inputs=audio_inputs.extract_archive(core.archive_for(root),HERE/'Extractor/openrage.exe',list(audio_inputs.SPECS))
+    archive=archive_paths.choose(root,HERE.parent)
+    if archive is None:raise ValueError(tr('Instalacao cancelada.'))
+    inputs=audio_inputs.extract_archive(archive,HERE/'Extractor/openrage.exe',list(audio_inputs.SPECS))
     r,n=hq_patch.patch(inputs[Path(HQ).name],inputs[Path(NT).name])
     if sha(r)!=HQ_SHA or sha(n)!=NT_SHA:raise ValueError('HQ verification failed')
     print('AUDIO CHECK OK / VERIFICACAO DE AUDIO OK')
 def main():
     root=core.detected_root()
     while True:
-        print('\n========================================\n        QUALY EXHAUST BOOST 1.2\n========================================')
-        if root:print('VISE:',root)
+        print('\n========================================\n        QUALY EXHAUST BOOST 1.3\n========================================')
+        if root:
+            print('VISE:',root)
+            archive=archive_paths.detect(root,HERE.parent)
+            if archive:print('audio.rpf:',archive)
         print(profile_help())
         print('CUTE / SPORT / FULL POWER / OFF')
-        print(tr('1 - Instalar / Atualizar\n2 - Desinstalar\n3 - Alterar pasta VISE\n0 - Sair'))
+        print(tr('1 - Instalar / Atualizar\n2 - Desinstalar\n3 - Alterar pasta VISE\n4 - Alterar caminho do audio.rpf\n0 - Sair'))
         try:
             op=input(tr('Opcao [1]: ')).strip() or '1'
             if op=='0':return
-            if op not in ('1','2','3'):continue
+            if op not in ('1','2','3','4'):continue
             if op=='3' or root is None:
                 chosen=core.choose_root(root)
                 if not chosen:continue
                 root=chosen
                 if op=='3':continue
+            if op=='4':
+                archive=archive_paths.choose(root,HERE.parent,force=True)
+                if archive:archive_paths.remember(root,archive)
+                continue
             if op=='1':
                 print(tr('1 - CUTE\n2 - SPORT (recomendado)\n3 - FULL POWER\n0 - Voltar'))
                 pr=input(tr('Perfil [2]: ')).strip() or '2'
                 if pr not in ('1','2','3'):continue
                 if not yes(input(tr('Jogo e launcher fechados? S/N [N]: '))):continue
-                closed();install(root,{'1':3,'2':5,'3':8}[pr])
+                closed()
+                gain={'1':3,'2':5,'3':8}[pr]
+                install(root,gain)
             else:
                 print(tr('1 - Remover o mod\n2 - Restaurar estado anterior a esta instalacao\n0 - Voltar'))
                 sub=input(tr('Opcao [1]: ')).strip() or '1'
@@ -343,6 +397,38 @@ def main():
                 if not yes(input(tr('Jogo e launcher fechados? S/N [N]: '))):continue
                 closed();uninstall(root,sub=='2')
         except (OSError,ValueError,KeyError,subprocess.CalledProcessError) as e:print(tr('Nao concluido:'),e)
+def manual_main():
+    root=core.detected_root()
+    while True:
+        print('\n========================================\n        QUALY EXHAUST BOOST 1.3\n        '+tr('INSTALACAO MANUAL')+'\n========================================')
+        if root:
+            print('VISE:',root)
+            archive=archive_paths.detect(root,HERE.parent)
+            if archive:print('audio.rpf:',archive)
+        print(tr('Prepara arquivos locais sem instalar no jogo.'))
+        print(tr('1 - Preparar arquivos\n2 - Alterar pasta VISE\n3 - Alterar caminho do audio.rpf\n0 - Sair'))
+        try:
+            op=input(tr('Opcao [1]: ')).strip() or '1'
+            if op=='0':return
+            if op not in ('1','2','3'):continue
+            if root is None or op=='2':
+                chosen=core.choose_root(root)
+                if not chosen:continue
+                root=chosen
+                if op=='2':continue
+            if op=='3':
+                archive=archive_paths.choose(root,HERE.parent,force=True)
+                if archive:archive_paths.remember(root,archive)
+                continue
+            print(tr('1 - CUTE\n2 - SPORT (recomendado)\n3 - FULL POWER\n0 - Voltar'))
+            pr=input(tr('Perfil [2]: ')).strip() or '2'
+            if pr not in ('1','2','3'):continue
+            if not yes(input(tr('Jogo e launcher fechados? S/N [N]: '))):continue
+            closed()
+            export_manual(root,{'1':3,'2':5,'3':8}[pr])
+        except (OSError,ValueError,KeyError,subprocess.CalledProcessError) as e:
+            print(tr('Nao concluido:'),e)
+
 if __name__=='__main__':
     try:
         if len(sys.argv)>=2 and sys.argv[1]=='--check-audio':
@@ -350,6 +436,7 @@ if __name__=='__main__':
             if root is None:root=core.choose_root(None)
             if root is None:raise ValueError('VISE folder not found')
             check_audio(root)
+        elif len(sys.argv)==2 and sys.argv[1]=='--manual':manual_main()
         else:main()
     except (KeyboardInterrupt,EOFError):print(tr('\nEncerrado.'))
     except (OSError,ValueError,subprocess.CalledProcessError) as e:

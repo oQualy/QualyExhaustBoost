@@ -13,6 +13,19 @@ def language(get_ui_language=None):
 
 LANG=language()
 PAIRS={
+'INSTALACAO MANUAL':'MANUAL INSTALLATION',
+'Prepara arquivos locais sem instalar no jogo.':'Prepares local files without installing into the game.',
+'1 - Preparar arquivos\n2 - Alterar pasta VISE\n3 - Alterar caminho do audio.rpf\n0 - Sair':'1 - Prepare files\n2 - Change VISE folder\n3 - Change audio.rpf path\n0 - Exit',
+'1 - Instalar / Atualizar\n2 - Desinstalar\n3 - Alterar pasta VISE\n4 - Alterar caminho do audio.rpf\n0 - Sair':'1 - Install / Update\n2 - Uninstall\n3 - Change VISE folder\n4 - Change audio.rpf path\n0 - Exit',
+'audio.rpf nao localizado automaticamente.':'audio.rpf could not be located automatically.',
+'Informe o caminho do audio.rpf original ou da pasta do jogo.':'Enter the path of the original audio.rpf or game folder.',
+'Caminho do audio.rpf (0 para voltar)':'audio.rpf path (0 to go back)',
+'audio.rpf invalido ou inexistente. Tente novamente.':'Invalid or missing audio.rpf. Try again.',
+'Nao foi possivel salvar o caminho do audio.rpf.':'Could not save the audio.rpf path.',
+'Pasta de destino da exportacao (0 para voltar)':'Export destination folder (0 to go back)',
+'Pasta de destino inexistente.':'Export destination folder does not exist.',
+'Escolha uma pasta fora do jogo e do VISE.':'Choose a folder outside the game and VISE.',
+'Arquivos preparados. Nenhum arquivo do jogo ou VISE foi alterado:':'Files prepared. No game or VISE files were changed:',
 'QualyInteriorAudioFix desconhecido; preservado.':'Unknown QualyInteriorAudioFix; preserved.',
 'Correcao de audio em primeira pessoa: automatica.':'First-person audio correction: automatic.', 
 '1 - Instalar / Atualizar\n2 - Desinstalar\n3 - Alterar pasta VISE\n4 - Verificar extracao de audio\n0 - Sair':'1 - Install / Update\n2 - Uninstall\n3 - Change VISE folder\n4 - Check audio extraction\n0 - Exit',
