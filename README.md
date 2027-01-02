@@ -1,5 +1,7 @@
 # QualyExhaust Overhaul 2.0
 
+![QualyExhaust Overhaul 2.0](banner.png)
+
 **Original Rockstar audio. Reengineered for realism.**  
 *Áudio original da Rockstar. Reprojetado para maior realismo.*
 
