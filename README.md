@@ -1,106 +1,126 @@
-# QualyExhaustBoost
+# QualyExhaust Overhaul 2.0
 
-**1.3 | GTA VI exhaust audio and visual effects mod compatible with VISE. Requires VISE for the exhaust boost.**
+**Original Rockstar audio. Reengineered for realism.**  
+*Áudio original da Rockstar. Reprojetado para maior realismo.*
 
-QualyExhaustBoost enhances the original vehicle exhaust sounds without replacing them with external recordings. It adds a more aggressive exhaust character to vehicles with sport exhaust upgrades while retaining their individual sound. The bundled first-person correction is independent of exhaust boost profiles.
+[**Download / Baixar 2.0**](https://github.com/oQualy/QualyExhaustBoost/releases/tag/v2.0) · [English](#english) · [Português (Brasil)](#português-brasil)
 
-> [!IMPORTANT]
-> **The mod’s effects apply exclusively to non-stock (aftermarket) exhausts. Stock exhausts receive no boost; the independent first-person listener correction can affect their spatial presentation.**
+> Download the compiled release ZIP, not the GitHub-generated source archive. / Baixe o ZIP compilado da release, não o arquivo de fontes automático do GitHub.
 
-## Download and gameplay demonstration
+## English
 
-**[Download QualyExhaustBoost 1.3](https://github.com/oQualy/QualyExhaustBoost/releases/latest)**
+QualyExhaust Overhaul 2.0 replaces QualyExhaustBoost. It is a vehicle audio overhaul, not just a volume boost. It works directly with Rockstar's original sound banks and audio system, preserving their sonic identity, natural transitions and spatial positioning. No external engine recordings; no changes to physical RPM, horsepower or handling.
 
-https://github.com/user-attachments/assets/34470d61-a479-4a9e-952d-7026486b330d
+### QualyEngineLab — Engine sound optimization
 
-## Features
+- **213 vehicle models and 72 native sound-bank groups.**
+- Individual model identification and real-time granular playback phase, pitch and cadence calibration across the RPM-related range.
+- 134 individual mechanical-reference adjustments across R3/R4, alongside existing bank-based calibration. Vehicles can retain distinct characteristics even when sharing the same original recordings.
+- Harley-Davidson-inspired V-Twin Potato-Potato idle cadence on Avarus, Sovereign and Zombie Bobber.
+- Engine calibration stays active for the player and traffic, independently of exhaust boost.
 
-- Enhanced native exhaust audio for sport exhaust upgrades.
-- Independent processing for multiple vehicles, with improved continuity during vehicle changes and motorcycle recovery.
-- Refined exhaust clarity, pops, backfires and dynamic flames.
-- Three selectable boost profiles and an OFF mode.
-- In-game VISE notifications when switching profiles.
-- Automatic first-person vehicle audio correction using the independent QualyInteriorAudioFix plugin.
-- Supports separate game and VISE directories, including manual selection of the local audio.rpf.
-- Local manual installation export for custom plugin/mod directories.
-- Compact bilingual installer with automatic Windows language detection (English or Brazilian Portuguese), installation, updates and removal.
+The native recordings limit achievable fidelity; coverage does not mean all 213 models were individually sound-tested or match their real-world counterparts exactly.
 
-## In-game controls
+### QualyDSP — Clean exhaust boost
 
-Press **Ctrl+B** to cycle **CUTE → SPORT → FULL POWER → OFF** without restarting the game. The first-person correction is automatic and independent of Ctrl+B.
+Selective amplification with smooth gain transitions and dynamic peak control, without additional exhaust EQ. Preserves the calibrated timbre and original spatial positioning.
 
-## Installation
+| Profile | Gain |
+|---|---:|
+| CUTE | +3 dB |
+| SPORT (default) | +6 dB |
+| FULL POWER | +9 dB |
+| CUSTOM | 0–9 dB (0.5 dB steps) |
 
-1. Download `QualyExhaustBoost_v1.3.zip` from the [latest release](https://github.com/oQualy/QualyExhaustBoost/releases/latest).
-2. Extract the ZIP and close the game and launcher.
-3. Run Instalar.bat, choose Install / Update, and select a profile. Preparation may take a few minutes.
+Upgraded exhaust required where customization is available. Cataloged stock-only vehicles such as Thrax receive extra effects only while driven by the player. Stock NPC exhausts are not boosted; EngineLab remains active in traffic.
 
-Requires a working VISE installation. The release ZIP includes the Windows x64 Python runtime and precompiled plugins; no separate Python or Visual Studio C++ Build Tools installation is needed. Download the release ZIP, not the GitHub-generated source archive, for installation. Building from source may require Python and C++ Build Tools. The installer uses original local game audio data; no original game audio assets are bundled. The bundled OpenRage CLI extracts and verifies the supported audio configuration automatically when needed; no separate OpenRage installation is required.
+### Pops, flames, turbo and first-person audio
 
-### Separate game / VISE folders
-Use option 3 to select the directory containing vise_core.dll and ViceHook.dll. The installer looks for audio.rpf in the VISE directory, its parent, a bounded set of higher directories, and the installer directory. If it is missing, the installer asks for the original archive or game folder. Option 4 in Instalar.bat can change that path at any time. Nothing needs to be moved; the selected path is saved per VISE directory. The original audio.rpf is read only.
+- Native exhaust pops during supported shifts and deceleration; dynamic flames on supported outlets.
+- Native turbo enhancement where supported, independent pop and flame switches.
+- First-person spatial car audio correction. Compatible Darner builds use **Centred Car Sound** instead of the standalone Interior Fix ASI; enable that option in Darner. Unknown versions ask for confirmation.
+- Personal watercraft remain native. Effects depend on original banks and supported routes.
 
-### Manual installation
-Run `Instalacao_Manual.bat`, select Prepare files, choose a profile and an export destination outside the game. Use its path options to change the VISE folder or audio.rpf if necessary. The installer generates a local set of files in a new folder, without installing the mod. Copy the contents of its Files directory into your custom VISE layout, preserving paths, following the included README.txt and manifest.json. Back up existing files before copying. Manual copies are not managed by the automatic uninstaller; remove or restore them using the manifest and your backup. Do not distribute the locally generated files.
+### Controls
 
-## Version 1.3 — Installer compatibility
-- Independently locates the original local audio.rpf and VISE, with manual selection and saved paths.
-- Adds a separate `Instalacao_Manual.bat` for local manual preparation/export without changing game or VISE files.
-- Keeps all three shipped ASI binaries byte-for-byte identical to 1.2, as well as all audio profiles and source DSP settings.
-- Offline installer regression and simulated separate-directory tests passed. The owner verified a managed upgrade and local manual export with original archive extraction on Windows/Darner; the Jaxe layout still requires an in-game user test.
+**ESC > VISE Plugins > QualyExhaust Overhaul**
 
-## Version 1.2 — What's new
+- **Ctrl+B:** toggle exhaust boost only; previous gain retained.
+- **Ctrl+Shift+B:** cycle CUTE, SPORT and FULL POWER.
+- Adjust gain, pops and flames in the integrated menu. Compatible preferences are saved.
 
-- Includes the automatic QualyInteriorAudioFix v1.0 plugin.
-- Removes the audio-extraction verification menu option; automatic extraction remains unchanged.
-- Keeps the existing exhaust DSP and pops/flames binaries unchanged.
-- Existing v1.1 installer backups are migrated; any previously installed standalone interior plugin is preserved as the uninstall baseline.
-- For an existing v1.1 installation, the interior fix can also be installed manually by copying the single ASI from Data/InteriorFix to native/plugins. Use the v1.2 installer for a fully managed update.
+### Installation
 
-The standalone correction is also available at [Qualy First-Person Audio Fix](https://github.com/oQualy/Qualy-First-Person-Audio-Fix). Do not install a duplicate copy.
+Requires GTA VI 1.0.2.1, Windows x64 and VISE with ASI support.
 
-## Compatibility
+1. Download **QualyExhaust_Overhaul_2.0.zip** from the [official release](https://github.com/oQualy/QualyExhaustBoost/releases/tag/v2.0). Extract everything into a new folder. Close the game and launcher.
+2. Run **Instalar.bat**, select Install/Update and confirm the VISE folder and original local audio.rpf if prompted.
+3. Wait for 100% and file verification. Backups and compatible preferences are retained.
+4. For manual installation, run **Instalacao_Manual.bat** and follow the exported README.txt. No game files are changed during export.
+5. To uninstall an automatic installation, use option 2. For manual installation, restore your own backups. Never delete shared plugin/mod folders.
 
-Gameplay tested with GTA VI 1.0.2.1, Darner and VISE. Linux ports that can load Windows VISE and ASI plugins through a compatibility layer may work, but Linux, other runners and custom vehicle packs have not been fully validated. Version 1.1 was verified on Windows with a clean installation, automatic extraction of all three required audio configuration files, and gameplay. The existing boost plugins remain unchanged; v1.2 adds the independent interior audio plugin, tested separately in Windows gameplay. The owner successfully ran the v1.2 installer and confirmed the included ASI. Version 1.3 adds independent installer paths and local manual export. The v1.3 installer has been verified with offline fixtures and a Windows/Darner upgrade and manual export; Jaxe itself has not yet been tested.
+No separate Python, compiler or previous Qualy version required. R4 was compiled and gameplay-tested by Qualy; final installer changes were tested with offline fixtures. Other runners, Linux and custom vehicle packs have not been fully validated.
 
 ## Português (Brasil)
 
-> [!IMPORTANT]
-> **Os efeitos do mod são aplicados exclusivamente a escapamentos não originais (modificados). Escapamentos originais não recebem boost; a correção independente em primeira pessoa também pode afetar sua espacialização.**
+O QualyExhaust Overhaul 2.0 substitui o QualyExhaustBoost. É uma reformulação do áudio automotivo, não apenas um aumento de volume. Trabalha diretamente com os bancos sonoros e o sistema de áudio originais da Rockstar, preservando a identidade sonora, as transições naturais e a espacialização. Sem gravações externas de motores, sem alterar RPM físico, potência ou dirigibilidade.
 
-O QualyExhaustBoost melhora o ronco original dos escapamentos esportivos, preservando o caráter sonoro de cada veículo. O mod inclui processamento independente por veículo, melhorias de continuidade na troca de veículos, pops, flames e perfis selecionáveis durante o jogo.
+### QualyEngineLab — Otimização dos motores
 
-**Ctrl+B:** CUTE → SPORT → FULL POWER → OFF, com notificação do VISE. A correção de áudio em primeira pessoa é automática e independente do perfil.
+- **213 modelos de veículos e 72 grupos de bancos sonoros nativos.**
+- Identificação individual e calibração em tempo real de fase, afinação e cadência da reprodução granular, ao longo da faixa relacionada ao RPM.
+- 134 ajustes individuais baseados em referências mecânicas acumulados em R3/R4, além das calibrações anteriores por banco. Veículos que compartilham gravações podem apresentar características sonoras distintas.
+- Marcha lenta V-Twin inspirada nas Harley-Davidson, com o icônico ritmo Potato-Potato na Avarus, Sovereign e Zombie Bobber.
+- Calibração ativa no jogador e no trânsito, independentemente da amplificação do escapamento.
 
-Baixe o ZIP na [release mais recente](https://github.com/oQualy/QualyExhaustBoost/releases/latest), extraia, feche o jogo e o launcher e execute o instalador. A preparação pode levar alguns minutos. O idioma é detectado automaticamente pelo Windows. O VISE é obrigatório. O ZIP da release já inclui Python para Windows x64 e os plugins compilados; não é necessário instalar Python ou Visual Studio C++ Build Tools separadamente. A extração dos arquivos locais de áudio é automática, sem precisar instalar OpenRage. Linux com camada de compatibilidade pode funcionar, mas ainda não foi validado. A v1.1 foi testada com instalação limpa e gameplay no Windows. A v1.2 inclui o corretor independente, testado em gameplay no Windows. O instalador da v1.2 foi executado com sucesso e o ASI foi confirmado. O pacote integrado ainda não teve um teste completo de gameplay relatado. Para adicionar apenas o corretor a uma instalação v1.1, copie o ASI de Data/InteriorFix para native/plugins com o jogo fechado. Para atualização gerenciada, use o instalador da v1.3.
+As gravações nativas limitam a fidelidade possível. A cobertura não significa que todos os 213 modelos foram testados individualmente ou correspondam exatamente aos motores reais.
 
-### Novidades da v1.3
+### QualyDSP — Escapamentos esportivos
 
-- Localização do audio.rpf independente da pasta VISE. Se não encontrado, informe o arquivo original ou a pasta do jogo. A opção 4 do Instalar.bat permite alterar o caminho; o caminho é salvo por instalação do VISE.
-- Execute Instalacao_Manual.bat e selecione Preparar arquivos para preparar os componentes locais sem instalar nada no jogo. Copie o conteúdo da pasta Files para seu VISE mantendo os caminhos, seguindo o README e o manifesto de arquivos; faça backup antes. A desinstalação automática não gerencia cópias manuais. Não redistribua os arquivos locais gerados.
-- Os três plugins ASI e os perfis de áudio permanecem idênticos aos da v1.2. Testes simulados aprovados. Atualização e exportação manual validadas pelo autor no Windows/Darner; falta validar o Jaxe.
+Amplificação seletiva com transições suaves de ganho e controle dinâmico de picos, sem equalização adicional do escapamento. Preserva o timbre calibrado e a espacialização original.
+
+| Perfil | Ganho |
+|---|---:|
+| CUTE | +3 dB |
+| SPORT (padrão) | +6 dB |
+| FULL POWER | +9 dB |
+| CUSTOM | 0–9 dB (passos de 0,5 dB) |
+
+Exige escapamento esportivo quando personalizável. Veículos catalogados sem opções de escapamento, como Thrax, recebem efeitos extras apenas quando conduzidos pelo jogador. Escapamentos originais de NPCs não recebem boost; EngineLab permanece ativo no trânsito.
+
+### Pops, chamas, turbo e áudio em primeira pessoa
+
+- Estalos nativos nas trocas e desacelerações suportadas, chamas dinâmicas nas saídas compatíveis.
+- Valorização do turbo nativo onde suportado e controles independentes de pops e chamas.
+- Correção espacial automotiva em primeira pessoa. No Darner compatível, ative **Centred Car Sound** em vez do ASI Interior Fix. Versões desconhecidas pedem confirmação.
+- Jet skis permanecem nativos. Os efeitos dependem dos bancos originais e rotas suportadas.
+
+### Controles
+
+**ESC > VISE Plugins > QualyExhaust Overhaul**
+
+- **Ctrl+B:** liga/desliga apenas o boost, preservando o último ganho.
+- **Ctrl+Shift+B:** alterna CUTE, SPORT e FULL POWER.
+- Ajuste ganho, pops e chamas no menu integrado; preferências compatíveis são salvas.
+
+### Instalação
+
+Requer GTA VI 1.0.2.1, Windows x64 e VISE com suporte a ASI.
+
+1. Baixe **QualyExhaust_Overhaul_2.0.zip** na [release oficial](https://github.com/oQualy/QualyExhaustBoost/releases/tag/v2.0). Extraia tudo em uma pasta nova. Feche jogo e launcher.
+2. Execute **Instalar.bat**, selecione Instalar/Atualizar e confirme a pasta VISE e o arquivo local original audio.rpf, se solicitado.
+3. Aguarde 100% e a verificação dos arquivos. Backups e preferências compatíveis são preservados.
+4. Para instalação manual, execute **Instalacao_Manual.bat** e siga o README.txt exportado. A exportação não instala nada no jogo.
+5. Para desinstalar uma instalação automática, use a opção 2. Em instalações manuais, restaure seus backups. Nunca apague pastas compartilhadas de plugins ou mods.
+
+Não exige instalação separada de Python, compilador ou versão anterior do Qualy. A R4 foi compilada e testada em jogo por Qualy; as últimas correções do instalador passaram por testes offline. Outros launchers, Linux e packs de veículos não foram integralmente validados.
 
 ## Source code and licenses / Código-fonte e licenças
 
-The source files and build scripts are publicly available for review:
+Free mixed-license distribution / Distribuição gratuita com licenciamento misto. The 2.0 open-component source archive **QualyExhaust_Overhaul_2.0_Fontes_Abertas.zip** is attached to the [v2.0 release](https://github.com/oQualy/QualyExhaustBoost/releases/tag/v2.0). It includes open installer, menu, ShiftPopBang, Interior Fix and supporting sources. QualyEngineLab and QualyDSP private 2.0 sources are excluded. The existing repository files and earlier GPL releases remain historical and retain their original terms. Use the attached 2.0 source archive, not the automatically generated source archives.
 
-- [QualyDSP source (C++ and assembly)](Data/Core/dsp)
-- [ShiftPopBang source (C++)](Data/Core/pops/ShiftPopBang.cpp)
-- [QualyInteriorAudioFix source](Data/InteriorFix/Source)
-- [Installer source (Python)](Data/installer.py), [automatic extraction](Data/audio_inputs.py), [UI](Data/ui.py) and [Windows launcher](Instalar.bat)
-- [Build script](Data/Core/build.bat) — run `build.bat metal` from `Data/Core` to build both plugins with Visual Studio C++ Build Tools.
+O ZIP de fontes abertas está anexado à release 2.0. As fontes privadas da 2.0 do QualyEngineLab e QualyDSP não estão incluídas. O código histórico e as versões GPL anteriores permanecem sob suas licenças originais. Consulte Documentacao/LICENCAS.md, LICENSE e Licencas/ nos pacotes. Extractor embedded-data provenance and some dependency notices remain unresolved / A procedência de dados incorporados ao extrator e alguns avisos de dependências permanecem pendentes, conforme EXTRATOR.md. No claim of legal clearance / Sem declaração de liberação jurídica.
 
-The root [LICENSE](LICENSE) reproduces the existing [GNU GPL v3 license in Data/Core](Data/Core/LICENSE). The [ShiftPopBang MIT license and original copyright notice](Data/Core/pops/LICENSE) remain intact and apply to the MIT-licensed component. Third-party components retain their respective licenses. OpenRage 0.2.0 CLI is included unmodified in the release ZIP with the upstream license notices, [upstream source](https://github.com/openragee/openrage) and README.
+Credits / Créditos: Qualy (oQualy), charliik (ShiftPopBang), VISE SDK and OpenRage contributors. All original notices retained. No game archives or locally extracted files are distributed. Unofficial fan project, not affiliated with Rockstar Games or Take-Two Interactive.
 
-Os links acima permitem consultar os códigos-fonte, o instalador e o script de compilação. As licenças originais GPL v3 e MIT foram preservadas.
-
-## Feedback
-
-Report compatibility issues and vehicle-specific behavior through [GitHub Issues](https://github.com/oQualy/QualyExhaustBoost/issues).
-
-The previous [1.0 Preview](https://github.com/oQualy/QualyExhaustBoost/releases/tag/v1.0-preview) remains available for historical reference.
-
-## Disclaimer
-
-Unofficial fan project, not affiliated with Rockstar Games or Take-Two Interactive. Third-party components remain subject to their respective licenses.
-
+[Report issues / Relatar problemas](https://github.com/oQualy/QualyExhaustBoost/issues) · [Previous releases / Versões anteriores](https://github.com/oQualy/QualyExhaustBoost/releases)
